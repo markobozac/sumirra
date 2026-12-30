@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "key": "sum_of_parts:ZG:2022:3.5:3.6",
+    "by": "Marko Božac",
+    "reason": "Odstupanje postoji u izvornom izvješću (upitnik za 2022., str. 9–10)."
+  },
+  {
+    "key": "sum_of_parts:ZG:2022:4.7_ukupno:4.7_place",
+    "by": "Marko Božac",
+    "reason": "Odstupanje postoji u izvornom izvješću (upitnik za 2022., str. 11)."
+  },
+  {
+    "key": "sum_of_parts:ZG:2023:4.7_ukupno:4.7_place",
+    "by": "Marko Božac",
+    "reason": "Odstupanje postoji u izvornom izvješću (upitnik za 2023., str. 11)."
+  },
+  {
+    "key": "sum_of_parts:ZG:2024:clanovi_31.12:cl_red",
+    "by": "Marko Božac",
+    "reason": "Odstupanje postoji u izvornom izvješću (upitnik za 2024., str. 8)."
+  },
+  {
+    "key": "sum_of_parts:ZG:2024:3.5:3.6",
+    "by": "Marko Božac",
+    "reason": "Odstupanje postoji u izvornom izvješću (upitnik za 2024., str. 9)."
+  },
+  {
+    "key": "sum_of_parts:ZG:2025:clanovi_1.1:cl_red",
+    "by": "Marko Božac",
+    "reason": "Odstupanje postoji u izvornom izvješću (upitnik za 2025., str. 8)."
+  },
+  {
+    "key": "sum_of_parts:ZG:2025:clanovi_31.12:cl_red",
+    "by": "Marko Božac",
+    "reason": "Odstupanje postoji u izvornom izvješću (upitnik za 2025., str. 8)."
+  },
+  {
+    "key": "sum_of_parts:ZG:2025:3.5:3.6",
+    "by": "Marko Božac",
+    "reason": "Odstupanje postoji u izvornom izvješću (upitnik za 2025., str. 9)."
+  }
+]
