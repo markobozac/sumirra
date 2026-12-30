@@ -1,0 +1,158 @@
+---
+/** Single-series line chart, drawn at build time. The page must show the same data as a table. */
+interface Point {
+  x: number;
+  y: number;
+  /** Tooltip text. */
+  title: string;
+  /** Value label; only the first and last are drawn. */
+  label: string;
+  /** Hollow marker for a value that is still being checked. */
+  uncertain?: boolean;
+}
+interface Props {
+  title: string;
+  description: string;
+  points: Point[];
+  yLabel: string;
+  xLabel: string;
+  formatY: (value: number) => string;
+}
+const { title, description, points, yLabel, xLabel, formatY } = Astro.props;
+
+const step = 2;
+const yMax = Math.ceil(Math.max(...points.map((p) => p.y)) / step) * step;
+const ticks = Array.from({ length: yMax / step + 1 }, (_, i) => i * step);
+const xMin = Math.min(...points.map((p) => p.x));
+const xMax = Math.max(...points.map((p) => p.x));
+
+// Two drawings, so that text keeps its size on a phone instead of shrinking with the SVG.
+const variants = [
+  { name: 'wide', width: 760, height: 340, everyX: 1 },
+  { name: 'narrow', width: 328, height: 280, everyX: 2 },
+].map((v) => {
+  const plot = { left: 44, right: v.width - 26, top: 40, bottom: v.height - 48 };
+  const sx = (x: number) =>
+    plot.left + 10 + ((x - xMin) / (xMax - xMin)) * (plot.right - plot.left - 10);
+  const sy = (y: number) => plot.bottom - (y / yMax) * (plot.bottom - plot.top);
+  return { ...v, plot, sx, sy, path: points.map((p) => `${sx(p.x)},${sy(p.y)}`).join(' ') };
+});
+---
+
+{
+  variants.map((v) => (
+    <svg
+      class={v.name}
+      viewBox={`0 0 ${v.width} ${v.height}`}
+      role="img"
+      aria-labelledby={`chart-${v.name}-title chart-${v.name}-desc`}
+    >
+      <title id={`chart-${v.name}-title`}>{title}</title>
+      <desc id={`chart-${v.name}-desc`}>{description}</desc>
+      <text class="axis" x="0" y="14">
+        {yLabel}
+      </text>
+      {ticks.map((tick) => (
+        <>
+          <line class="grid" x1={v.plot.left} x2={v.plot.right} y1={v.sy(tick)} y2={v.sy(tick)} />
+          <text class="axis" x={v.plot.left - 8} y={v.sy(tick) + 4} text-anchor="end">
+            {formatY(tick)}
+          </text>
+        </>
+      ))}
+      {points
+        .filter((_, i) => i % v.everyX === 0)
+        .map((p) => (
+          <text class="axis" x={v.sx(p.x)} y={v.plot.bottom + 20} text-anchor="middle">
+            {p.x}.
+          </text>
+        ))}
+      <text class="axis" x={v.plot.right} y={v.height - 6} text-anchor="end">
+        {xLabel}
+      </text>
+      <polyline class="line" points={v.path} />
+      {points.map((p, i) => (
+        <g>
+          <circle
+            class:list={['dot', { uncertain: p.uncertain }]}
+            cx={v.sx(p.x)}
+            cy={v.sy(p.y)}
+            r="5"
+          />
+          <circle class="hit" cx={v.sx(p.x)} cy={v.sy(p.y)} r="16">
+            <title>{p.title}</title>
+          </circle>
+          {(i === 0 || i === points.length - 1) && (
+            <text
+              class="value"
+              x={v.sx(p.x) - (i === 0 ? 5 : 0)}
+              y={v.sy(p.y) - 14}
+              text-anchor={i === 0 ? 'start' : 'end'}
+            >
+              {p.label}
+            </text>
+          )}
+        </g>
+      ))}
+    </svg>
+  ))
+}
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .wide {
+    max-width: 760px;
+  }
+  .narrow {
+    max-width: 420px;
+    display: none;
+  }
+  @media (max-width: 40rem) {
+    .wide {
+      display: none;
+    }
+    .narrow {
+      display: block;
+    }
+  }
+  text {
+    font-family: var(--font);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .axis {
+    fill: var(--ink-soft);
+  }
+  .value {
+    fill: var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .grid {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .line {
+    fill: none;
+    stroke: var(--chart-1);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .dot {
+    fill: var(--chart-1);
+    stroke: var(--surface);
+    stroke-width: 2;
+  }
+  .dot.uncertain {
+    fill: var(--surface);
+    stroke: var(--chart-1);
+  }
+  .hit {
+    fill: transparent;
+  }
+</style>

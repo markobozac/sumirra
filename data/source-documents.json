@@ -1,0 +1,894 @@
+[
+ {
+  "centre": "ZG",
+  "year": 2018,
+  "reportTypes": [
+   "art5"
+  ],
+  "part": null,
+  "file": "izvjestaj_o_obavljanju_st.poslova_2018.pdf",
+  "sha256": "fcff825e30755fb9f17613af033e2663ffe8f798a68c1252df9930f4c54ea7ec",
+  "format": "scan",
+  "pages": 1
+ },
+ {
+  "centre": "ZG",
+  "year": 2019,
+  "reportTypes": [
+   "art5"
+  ],
+  "part": null,
+  "file": "godisnji_izvjestaj_2019_student_servis.pdf",
+  "sha256": "e41954f6940fd9ec5fbe54690b3b3d61490a29237c45454964c9a880e0daaa64",
+  "format": "scan",
+  "pages": 1
+ },
+ {
+  "centre": "ZG",
+  "year": 2020,
+  "reportTypes": [
+   "art5"
+  ],
+  "part": null,
+  "file": "Izvjestaj-o-naruciteljima-posla-broju-posredovanja-u-2020.pdf",
+  "sha256": "7902b1e5fecadb61901039621c104f20e5de1bb1d15dacea209230314b36f64a",
+  "format": "scan",
+  "pages": 1
+ },
+ {
+  "centre": "ZG",
+  "year": 2021,
+  "reportTypes": [
+   "art5"
+  ],
+  "part": null,
+  "file": "izvjestaj_servisa_za_2021_prema_clanku_5.pdf",
+  "sha256": "8c6bd2a12e4c4d9cf81dd6f41879a0abfb521af21528a035cd6095db7c1270d3",
+  "format": "scan",
+  "pages": 1
+ },
+ {
+  "centre": "ZG",
+  "year": 2022,
+  "reportTypes": [
+   "art5"
+  ],
+  "part": null,
+  "file": "Izvjestaj_Studentskog_centra_u_Zagrebu_o_naruciteljima_posla_broju_posredovanju_i_ostvarenoj_naknadi_u_2022.pdf",
+  "sha256": "3ec670501bd4a0d76cf21426c4abeb0c62841c1d92a682e62e079d88b9cd656b",
+  "format": "scan",
+  "pages": 1
+ },
+ {
+  "centre": "ZG",
+  "year": 2023,
+  "reportTypes": [
+   "art5"
+  ],
+  "part": null,
+  "file": "Izvjestaj-o-naruciteljima-posla-broju-posredovanja.-potpisan.pdf",
+  "sha256": "57e517b5c7bf5d2be52b46db3af50717eaac8f2270fe17ecc5f22948f1dc2724",
+  "format": "scan",
+  "pages": 1
+ },
+ {
+  "centre": "ZG",
+  "year": 2024,
+  "reportTypes": [
+   "art5"
+  ],
+  "part": null,
+  "file": "Godisnji-izvjestaj-Studentskog-centra-u-Zagrebu-sukladno-clanku-5.-stavak-4.Zakona-o-obvaljanju-studentskih-poslova-za-2024.pdf",
+  "sha256": "73a620c2665205a17a7c7ec7742819575992129369fc44bd6b6d84af18e42969",
+  "format": "scan",
+  "pages": 1
+ },
+ {
+  "centre": "ZG",
+  "year": 2025,
+  "reportTypes": [
+   "art5"
+  ],
+  "part": null,
+  "file": "Izvjestaj-o-naruciteljima-posla-broju-posredovanja-i-nakadi-u-2025.pdf",
+  "sha256": "5c8d7d8c2a88a70964761148b0f42bbf5314dda6c30d14ef5aa00cb9775f3e6b",
+  "format": "scan",
+  "pages": 1
+ },
+ {
+  "centre": "ZG",
+  "year": 2020,
+  "reportTypes": [
+   "questionnaire"
+  ],
+  "part": null,
+  "file": "IZVJEsceE-potpisano-za-objavu.pdf",
+  "sha256": "622c51da54490d3b5eae3a9b592c82727ebb7646b19d05cdae9077ffe2d76cc0",
+  "format": "scan",
+  "pages": 10
+ },
+ {
+  "centre": "ZG",
+  "year": 2021,
+  "reportTypes": [
+   "questionnaire"
+  ],
+  "part": null,
+  "file": "izvjesce_o_raspodjeli_i_koristenju_prihoda_studentskih_poslova_2021.pdf",
+  "sha256": "a9aaa9268e104ce3e2399fc49d3027934fcd206bc105465f8e022aa2d5bd7b22",
+  "format": "text_pdf",
+  "pages": 13
+ },
+ {
+  "centre": "ZG",
+  "year": 2022,
+  "reportTypes": [
+   "questionnaire"
+  ],
+  "part": null,
+  "file": "Izvjesce-o-raspodjeli-i-namjenskom-koristenju-prihoda-od-posredovanja-pri-obavljanju-studentskih-poslova-za-2022.pdf",
+  "sha256": "26f9e1b32f142c25e2956de3c7b197059379d217643de4bf421c32d081924428",
+  "format": "text_pdf",
+  "pages": 13
+ },
+ {
+  "centre": "ZG",
+  "year": 2023,
+  "reportTypes": [
+   "questionnaire"
+  ],
+  "part": null,
+  "file": "Izvjesce-o-raspodjeli-i-namjenskom-koristenju-prihoda-od-posredovanja-pri-obavljanju-studentskih-poslova-za-2023.pdf",
+  "sha256": "17d2370656bba93b70c6ee1cb42373dc450455b903457cfb8e585c900d56df8e",
+  "format": "scan",
+  "pages": 13
+ },
+ {
+  "centre": "ZG",
+  "year": 2024,
+  "reportTypes": [
+   "questionnaire"
+  ],
+  "part": null,
+  "file": "Izvjesce-o-raspodjeli-i-namjenskom-koristenju-prihoda-od-posredovanja-pri-obavljanju-studentskih-poslova-za-2024.-godinu.pdf",
+  "sha256": "ca734130eab0010c301622c8e8b50d444a591740dad6aa1703823eb8abd95e3a",
+  "format": "scan",
+  "pages": 19
+ },
+ {
+  "centre": "ZG",
+  "year": 2025,
+  "reportTypes": [
+   "questionnaire"
+  ],
+  "part": null,
+  "file": "Izvjesce-o-raspodjeli-i-namjenskom-koristenju-prihoda-od-posredovanja-pri-obavljanju-studentskih-poslova-za-2025.pdf",
+  "sha256": "4d9a13e7688d10320ff7404ce5368b8997c60f90fcaef321cac1f6cd0053f0ea",
+  "format": "scan",
+  "pages": 19
+ },
+ {
+  "centre": "RI",
+  "year": 2019,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "Izvjee_po_Zakonu_o_obavljanju_studentskih_poslova_l_5_st_4_za_2019_godinu.pdf",
+  "sha256": "353f6c5ee152ab87489ae125605f385bdccc5f7e4b3361c71828761aa3ee1f96",
+  "format": "text_pdf",
+  "pages": 73
+ },
+ {
+  "centre": "RI",
+  "year": 2020,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "Izvjee_po_l_5_st_4_Zakona_o_obavljanju_studentskih_poslova.pdf",
+  "sha256": "36d14c6e06d12b0874c47b3b4e4b90e1f2d1976852846ad45368c7dd511e933e",
+  "format": "text_pdf",
+  "pages": 95
+ },
+ {
+  "centre": "RI",
+  "year": 2021,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "Izvjee_po_Zakonu_o_obavljanju_studentskih_poslova_l_5_st_4_za_2021_godinu.pdf",
+  "sha256": "0b363065bfd3ee644d334d553bb02570e50e899b23b082b183dea70fa57ed7d1",
+  "format": "text_pdf",
+  "pages": 87
+ },
+ {
+  "centre": "RI",
+  "year": 2022,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "Izvjee_po_Zakonu_o_obavljanju_studentskih_poslova_l_5_st_4_za_2022_godinu.pdf",
+  "sha256": "e10f385ccdfda33b51a343fe9067e19c4391845ce0ad6bd301449998c3652b64",
+  "format": "text_pdf",
+  "pages": 98
+ },
+ {
+  "centre": "RI",
+  "year": 2023,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "Izvjee_po_l_5_st_4_Zakona_o_obavljanju_studentskih_poslova_za_2023_godinu.pdf",
+  "sha256": "b1c08e850e681556e06125190585fcdcaa574f11553d2e11c37f840c469aec48",
+  "format": "text_pdf",
+  "pages": 99
+ },
+ {
+  "centre": "RI",
+  "year": 2024,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "Izvjesce_po_cl_5_st_4_Zakona_o_obavljanju_studentskih_poslova_za_2024_godinu.pdf",
+  "sha256": "c5854e9d1d2fb29557be9a6dde232bff040ae46651d56712c098cdfee3d6d74e",
+  "format": "text_pdf",
+  "pages": 94
+ },
+ {
+  "centre": "RI",
+  "year": 2025,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "Izvjesce-po-cl.-5.-st.-4.-Zakona-o-obavljanju-studentskih-poslova-za-2025.-godinu.pdf",
+  "sha256": "eae34dc3626d6d48e20707ae56b43d08a7771e4fcfa6cae6e4dff693c32fda60",
+  "format": "text_pdf",
+  "pages": 91
+ },
+ {
+  "centre": "RI",
+  "year": 2019,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": null,
+  "file": "Izvjee_po_Zakonu_o_obavljanju_studentskih_poslova_l_14_st_7_za_2019_godinu.pdf",
+  "sha256": "0a81554dafd220dcebfaaf74f4871a6d748438d62f4a6c98b44cad25a87841c4",
+  "format": "text_pdf",
+  "pages": 1
+ },
+ {
+  "centre": "RI",
+  "year": 2020,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": null,
+  "file": "Izvjee_po_l_14_st_7_Zakona_o_obavljanju_studentskih_poslova.pdf",
+  "sha256": "3db2c89d98a834fb8d73e2bfff4d2630a0818d2ea29fdafc3a58fdf3393fa321",
+  "format": "text_pdf",
+  "pages": 2
+ },
+ {
+  "centre": "RI",
+  "year": 2021,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": null,
+  "file": "Izvjee_po_Zakonu_o_obavljanju_studentskih_poslova_l_14_st_7__za_2021_godinu.pdf",
+  "sha256": "c53d28e3ae7eafd98c40a4eab1f5a26fa413a3dc82b981cc40d9f18731379332",
+  "format": "text_pdf",
+  "pages": 2
+ },
+ {
+  "centre": "RI",
+  "year": 2022,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": null,
+  "file": "Izvjee_po_l_14_st_7_Zakona_o_obavljanju_studentskih_poslova_002.pdf",
+  "sha256": "7cfd1ae6917c7805d78f9b1143c2233088e33aa920526afed1ea4de534dc6757",
+  "format": "text_pdf",
+  "pages": 2
+ },
+ {
+  "centre": "RI",
+  "year": 2023,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": null,
+  "file": "Izvjee_po_l_14_st_7_Zakona_o_obavljanju_studentskih_poslova_za_2023_godinu.pdf",
+  "sha256": "3e252c5675bbcc829c4c577c57ee881910aeb4a48209ebe688923c16baa92006",
+  "format": "text_pdf",
+  "pages": 2
+ },
+ {
+  "centre": "RI",
+  "year": 2024,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": null,
+  "file": "Izvjesce_po_cl_14_st_7_Zakona_o_obavljanju_studentskih_poslova.pdf",
+  "sha256": "c9c487aca18e5cdd5fd2ab234242b0bb8a39df70927377db4a1c292600a94d0d",
+  "format": "text_pdf",
+  "pages": 2
+ },
+ {
+  "centre": "RI",
+  "year": 2025,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": null,
+  "file": "Izvjesce-po-cl.-14.-st.-7.-Zakona-o-obavljanju-studentskih-poslova-za-2025.-godinu.pdf",
+  "sha256": "f66cde12e70deadcf71543ed9ee127b161a3fd53a481dc01289dd39ebefa2c51",
+  "format": "text_pdf",
+  "pages": 3
+ },
+ {
+  "centre": "VZ",
+  "year": 2019,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "Izvjesce-po-Zakonu-o-obavljanju-studentskih-poslova-cl.5.-st.4.-za-2019.g..pdf",
+  "sha256": "e55a182811c22b71f3c60161fce1a6a65a6b40387b61632dac9a3d1ace0f33ea",
+  "format": "text_pdf",
+  "pages": 57
+ },
+ {
+  "centre": "VZ",
+  "year": 2020,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "izvjesce-po-zakonu-o-obavljanju-studentskih-poslova-cl5-st4-za-2020g.pdf",
+  "sha256": "59d095615dd2ca3a8e596ed345e52f0ca938def20fd743144e103aaac24195cb",
+  "format": "text_pdf",
+  "pages": 49
+ },
+ {
+  "centre": "VZ",
+  "year": 2021,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "Narucitelji_2021.pdf",
+  "sha256": "0cb655918ffae245766269ecfb7ca9b9d06ca2541dd122b6dfb537ebd340236f",
+  "format": "text_pdf",
+  "pages": 61
+ },
+ {
+  "centre": "VZ",
+  "year": 2022,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "Izvjesce-po-Zakonu-o-obavljanju-studentskih-poslova-cl.5.-st.4.-za-2022.g.pdf",
+  "sha256": "381289a06d42800c7879c794022acbadbc80fa946e5e2587be4319c57e15f167",
+  "format": "text_pdf",
+  "pages": 73
+ },
+ {
+  "centre": "VZ",
+  "year": 2023,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "Izvjesce-cl.-5.st_.4_2023-1.pdf",
+  "sha256": "0146efe5920129324afe89d88b4f5f0e077bb86bcf48ac900e47654a5a7e9e22",
+  "format": "text_pdf",
+  "pages": 61
+ },
+ {
+  "centre": "VZ",
+  "year": 2024,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "Izvjesce-cl.-12.st_.1_2024.pdf",
+  "sha256": "823c2735c007ec335d68d7366810c05917e801e215eed997d18be6c8326cc99f",
+  "format": "text_pdf",
+  "pages": 72
+ },
+ {
+  "centre": "VZ",
+  "year": 2025,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "Izvjesce-cl.-5.st_.4_2025.pdf",
+  "sha256": "fe3287c617290cfd98232984e4dfa8b4ce7b9af6dba02b571f480052cb84325e",
+  "format": "text_pdf",
+  "pages": 70
+ },
+ {
+  "centre": "VZ",
+  "year": 2020,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": "projects",
+  "file": "49_SC_STUDENTSKI-CENTAR-VARAZDIN_studentske_aktivnosti_2020_WEB.pdf",
+  "sha256": "fbd1cc061624c899419681924e7e21c6328d055cb6d66aaedd9b32135dcd5e74",
+  "format": "text_pdf",
+  "pages": 1
+ },
+ {
+  "centre": "VZ",
+  "year": 2021,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": "projects",
+  "file": "49_SC_STUDENTSKI-CENTAR-VARAZDIN_studentske_aktivnosti_2021-ZA-WEB.pdf",
+  "sha256": "0992efe05f137b538a76c685433d34f3126060350a845031a869aa6b01d65dcc",
+  "format": "text_pdf",
+  "pages": 1
+ },
+ {
+  "centre": "VZ",
+  "year": 2022,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": "projects",
+  "file": "Izvjesce-po-Zakonu-o-obavljanju-studentskih-poslova-cl.-14.-st.-7.-za-2022.-godinu-1.-dio.pdf",
+  "sha256": "8ba4394a33530d894b839d679a72fc07b06f4af054633b36af814cc68f2ca3e9",
+  "format": "text_pdf",
+  "pages": 2
+ },
+ {
+  "centre": "VZ",
+  "year": 2023,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": "projects",
+  "file": "SC_Varazdin_studentske_aktivnosti_2023_za-web.pdf",
+  "sha256": "449b815d8c9823858aad5a240463e929fda95785f9d671641c84962b6cf7e482",
+  "format": "text_pdf",
+  "pages": 2
+ },
+ {
+  "centre": "VZ",
+  "year": 2024,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": "projects",
+  "file": "SCV_studentske_aktivnosti_2024_web-1.pdf",
+  "sha256": "e17b80eafbb492f8e69e8d607c06925665025572989765f0679e398a50487b68",
+  "format": "text_pdf",
+  "pages": 1
+ },
+ {
+  "centre": "VZ",
+  "year": 2025,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": "projects",
+  "file": "SC_Varazdin_studentske_aktivnosti_2025_1.pdf",
+  "sha256": "1fd706fcacfcf23e600e7b2001b3b23489886eedd50a9576d534b911a4815792",
+  "format": "text_pdf",
+  "pages": 1
+ },
+ {
+  "centre": "VZ",
+  "year": 2019,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": "investments",
+  "file": "Izvjesce-po-Zakonu-o-obavljanju-studentskih-poslova-cl.14.-st.7.-za-2019.g.-2.-dio.pdf",
+  "sha256": "4cbf220f1e2c39d0e86b58da572589f998076d8d6700dcd61f445dad5f65f490",
+  "format": "text_pdf",
+  "pages": 1
+ },
+ {
+  "centre": "VZ",
+  "year": 2020,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": "investments",
+  "file": "Izvjestaj_o_namjenskom_koristenju_prihoda_2020.pdf",
+  "sha256": "4e7420624a3ef75ae6a0dab2f1ae47ddb2a0ced35592e596d1a120333c18d6d7",
+  "format": "text_pdf",
+  "pages": 2
+ },
+ {
+  "centre": "VZ",
+  "year": 2021,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": "investments",
+  "file": "57_SC_Varazdin_ulaganja_2021-1.pdf",
+  "sha256": "c9f2dbccbcc4ac567a289ae82585928f86278fcfe5ef343e76ff32314617abbb",
+  "format": "text_pdf",
+  "pages": 3
+ },
+ {
+  "centre": "VZ",
+  "year": 2022,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": "investments",
+  "file": "SC_Varazdin_ulaganja_2022.pdf",
+  "sha256": "0306e400039914a3b774b3a3ce5cb9ad664093ac02ae4eb3d7029b73745b0f9b",
+  "format": "text_pdf",
+  "pages": 2
+ },
+ {
+  "centre": "VZ",
+  "year": 2024,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": "investments",
+  "file": "57_SC_Varazdin_ulaganja_2024.pdf",
+  "sha256": "c54c3cb7c52257e84551d94098b518eb8482ccdd4af95292ca5c663dea81d581",
+  "format": "text_pdf",
+  "pages": 3
+ },
+ {
+  "centre": "VZ",
+  "year": 2025,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": "investments",
+  "file": "Izvjesce-po-Zakonu-o-obavljanju-studentskih-poslova-cl.-14.-st.-7.-za-2025.2.-dio.pdf",
+  "sha256": "8a5456c5f2a1aa81174908b32d2adf753f9191fa815b71ebd719a0b72072712c",
+  "format": "text_pdf",
+  "pages": 3
+ },
+ {
+  "centre": "PU",
+  "year": 2019,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "izvjestaj_2019.pdf",
+  "sha256": "740463d34f766df0183f6615164ad77d4b696786d2ca8d5e9e1a6c07e4a97818",
+  "format": "text_pdf",
+  "pages": 40
+ },
+ {
+  "centre": "PU",
+  "year": 2020,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "skm_c224e21030110090.pdf",
+  "sha256": "15f6284b056e75590b585791332b111c8fda491ee91cd540b31e51156aaa4d4f",
+  "format": "scan",
+  "pages": 32
+ },
+ {
+  "centre": "PU",
+  "year": 2021,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "izvjestaj_o_naruciteljima_posla__za_2021_g.pdf",
+  "sha256": "63afa47a216b5cee19072cdb4fe876bfd0b296d50bf0acec3b471735d06e916a",
+  "format": "text_pdf",
+  "pages": 39
+ },
+ {
+  "centre": "PU",
+  "year": 2022,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "izvjestaj_narucitelji_posredovanje_naknada_2022_god.pdf",
+  "sha256": "465bfaf5d06d742c48f5b80d87c56ded0ad72e575384b6fa95f5148f2b377fd7",
+  "format": "text_pdf",
+  "pages": 54
+ },
+ {
+  "centre": "PU",
+  "year": 2023,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "izvjestaj_o_naruciteljima_posla_2023.pdf",
+  "sha256": "135d03635b8004e00d92dd641f9121828816fb91b7ad556d4181522cbdd85a80",
+  "format": "text_pdf",
+  "pages": 46
+ },
+ {
+  "centre": "PU",
+  "year": 2024,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "izvjestaj_o_naruciteljima_posla_o_broju_posredovanja_i_o_ukupno_ostvarenoj_naknadi_za_2024_godinu.pdf",
+  "sha256": "7d13e2f5bd58e9ff0a8cc59c3455cd718c600434e53e0aeba755268b7e1c2083",
+  "format": "text_pdf",
+  "pages": 27
+ },
+ {
+  "centre": "PU",
+  "year": 2025,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "izvjestaj_o_naruciteljima_posla_o_broju_posredovanja_i_o_ukupno_ostvarenoj_naknadi_za_2025_godinu.pdf",
+  "sha256": "9aa011856cfcef62f5ed8b700123d85aa47f2c0761a4c54acf09210a83082af7",
+  "format": "text_pdf",
+  "pages": 19
+ },
+ {
+  "centre": "PU",
+  "year": 2019,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": null,
+  "file": "izvjestaj_o_obavljanju_studentskih_poslova_cl14_st7_za_2019_godinu.pdf",
+  "sha256": "be0f9a686346228c7c11768dbe7ecb7f86823873ee56324b34eb514d72eaf2f8",
+  "format": "text_pdf",
+  "pages": 1
+ },
+ {
+  "centre": "PU",
+  "year": 2020,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": null,
+  "file": "izvjestaj_po_zakonu_o_obavljanju_studentskih_poslova_cl14_st7.pdf",
+  "sha256": "975d7f091a4dfdb9b3207f4c0268527b2e77819b578aa61bf74509bdd65e128c",
+  "format": "text_pdf",
+  "pages": 1
+ },
+ {
+  "centre": "PU",
+  "year": 2021,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": null,
+  "file": "izvjestaj_po_zakonu_o_obavljanju_studentskih_poslova_cl_4_st_7_za_2021_godinu.pdf",
+  "sha256": "c0399284cd03a96c2c192f4911c138f4f4287a1afb14f37432fe468534a1ac96",
+  "format": "text_pdf",
+  "pages": 1
+ },
+ {
+  "centre": "PU",
+  "year": 2022,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": null,
+  "file": "izvjestaj_po_zakonu_o_obavljanju_studentskih_poslova_za_2022_godinu.pdf",
+  "sha256": "978cefe484d2302ae38512d024693110f3ab5be77283cc4e2f8b459ade00983a",
+  "format": "text_pdf",
+  "pages": 1
+ },
+ {
+  "centre": "PU",
+  "year": 2023,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": null,
+  "file": "izvjestaj_po_zakonu_o_obavljanju_studentskih_poslova_cl14_st7_za_2023.pdf",
+  "sha256": "010eea89468790ae14162e29191bf93d99738bf2c02fb86140aa687f7f7bf073",
+  "format": "text_pdf",
+  "pages": 1
+ },
+ {
+  "centre": "PU",
+  "year": 2024,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": null,
+  "file": "izvjestaj_po_zakonu_o_obavljanju_studentskih_poslova_cl14_st7_za_2024_godinu_ulaganja.pdf",
+  "sha256": "500566ce00e1a65f4ac7d0d59076610696e4905ae4231cb8d933754bb056a6b8",
+  "format": "text_pdf",
+  "pages": 1
+ },
+ {
+  "centre": "PU",
+  "year": 2025,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": null,
+  "file": "izvjestaj_po_zakonu_o_obavljanju_studentskih_poslova_cl14_st7_za_2025_godinu_ulaganja.pdf",
+  "sha256": "19a4c62238fa320bda8003e970ea33af75dac7e04c3d64c85e6a2ba27ee89338",
+  "format": "text_pdf",
+  "pages": 1
+ },
+ {
+  "centre": "OS",
+  "year": 2019,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "popis-naručitelja-posla-za-web.pdf",
+  "sha256": "4ea91855583663de7b9aa0646d7e6d2f53774c065cf1279f6c096db0ddb5d0d6",
+  "format": "scan",
+  "pages": 43
+ },
+ {
+  "centre": "OS",
+  "year": 2020,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "POPIS-POSLODAVACA.pdf",
+  "sha256": "30dbaa3f51234aa7de0bbadceb527eeb1eed37cdbad184c8620dd151d3a5099e",
+  "format": "scan",
+  "pages": 15
+ },
+ {
+  "centre": "OS",
+  "year": 2022,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "popis.pdf",
+  "sha256": "1d7c17bc38606d232020beef3347e2d95e8e90c87697fdf00ef3414e7e74a347",
+  "format": "scan",
+  "pages": 19
+ },
+ {
+  "centre": "OS",
+  "year": 2023,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "2024popis-2.pdf",
+  "sha256": "fe409eaafb9e6cbb5482fc205c8b8bd48743e92e042268069051d63764a5a3e2",
+  "format": "scan",
+  "pages": 23
+ },
+ {
+  "centre": "OS",
+  "year": 2024,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "poslodvci-web.pdf",
+  "sha256": "669dce7bc800fac631776b4b1b7da31884a1b648d48efd7d0dea6d78a7285b62",
+  "format": "scan",
+  "pages": 25
+ },
+ {
+  "centre": "OS",
+  "year": 2025,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "POSLODAVCI-2025.g-3.xlsx",
+  "sha256": "c6cb8601e2842ae9ae315144fcb4f5cb16b6be15e49f5c53122f7d747f0fae4e",
+  "format": "xlsx",
+  "pages": null
+ },
+ {
+  "centre": "OS",
+  "year": 2019,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": null,
+  "file": "branka.pdf",
+  "sha256": "31c42bc1b530cc55ffb24600e85eb32aebe7b2a5217a1dfdf8f0e090b269aacd",
+  "format": "scan",
+  "pages": 1
+ },
+ {
+  "centre": "OS",
+  "year": 2023,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": null,
+  "file": "2024izvjesaj-2.pdf",
+  "sha256": "9f471c0e2b77526b75380e043c8d5fb294226c6f71beff8246fc02ab6c7bf29b",
+  "format": "scan",
+  "pages": 1
+ },
+ {
+  "centre": "OS",
+  "year": 2024,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": null,
+  "file": "IZVJESCE-WEB.pdf",
+  "sha256": "90db96da07adea9da56e629dbcf65a56ca9b5938121b7511469202127f9554c2",
+  "format": "scan",
+  "pages": 1
+ },
+ {
+  "centre": "OS",
+  "year": 2025,
+  "reportTypes": [
+   "art14"
+  ],
+  "part": null,
+  "file": "Izvjesce-o-koristenju-prihoda-od-poslovanja-pri-obavljanju-studentskih-poslova-2025.-godina.pdf",
+  "sha256": "544ecf6613f692e0ec0ed2ad6fbbec0291db0b48742fcb98b9e7fa8772fc9660",
+  "format": "scan",
+  "pages": 1
+ },
+ {
+  "centre": "ST",
+  "year": 2023,
+  "reportTypes": [
+   "art5",
+   "list"
+  ],
+  "part": null,
+  "file": "Izvještaj o naručiteljima 2023 (1).pdf",
+  "sha256": "5f4e3cd317dda806493310d9025cdc197e6f32fdee486b0bf652173856d90f16",
+  "format": "text_pdf",
+  "pages": 100
+ }
+]

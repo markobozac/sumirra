@@ -1,0 +1,152 @@
+---
+import Base from '../layouts/Base.astro';
+import LineChart from '../components/LineChart.astro';
+import SourceNote from '../components/SourceNote.astro';
+import { formatCents, formatPercent } from '../lib/money';
+import { wageFor, wageRows, wageSource } from '../lib/wages';
+
+const current = wageFor(new Date().getFullYear());
+const first = wageFor(2018);
+const sinceFirst = current.hourlyEur / first.hourlyEur - 1;
+const checking = 'vrijednost u provjeri';
+const signed = (ratio: number) => formatPercent(ratio, 1, true);
+const calculatorLink = `/kalkulator/?mode=hourly&iznos=${current.hourlyEur / 100}&godina=${current.year}`;
+const points = wageRows.map((row) => ({
+  x: row.year,
+  y: row.hourlyEur / 100,
+  label: formatCents(row.hourlyEur),
+  title: `${row.year}.: ${formatCents(row.hourlyEur)}${row.toConfirm ? ` (${checking})` : ''}`,
+  uncertain: row.toConfirm,
+}));
+---
+
+<Base
+  title="Minimalna studentska satnica kroz godine"
+  description={`Minimalna studentska satnica za ${current.year}. iznosi ${formatCents(current.hourlyEur)} neto. Pregled od ${first.year}. do danas i objašnjenje pravila.`}
+>
+  <section>
+    <h1>Minimalna studentska satnica kroz godine</h1>
+    <p class="figure">
+      <strong>{formatCents(current.hourlyEur)}</strong>
+      <span>neto po satu u {current.year}.</span>
+    </p>
+    <p class="lede">
+      {current.change !== null && `${signed(current.change)} u odnosu na ${current.year - 1}., `}
+      {signed(sinceFirst)} u odnosu na {first.year}.
+    </p>
+    <SourceNote
+      sources={[{ href: wageSource, label: 'Minimalna studentska satnica, markobozac.com' }]}
+    />
+  </section>
+
+  <section>
+    <h2>Satnica u eurima, {first.year}.–{current.year}.</h2>
+    <LineChart
+      title={`Minimalna studentska satnica u eurima, ${first.year}.–${current.year}.`}
+      description={`Satnica je porasla s ${formatCents(first.hourlyEur)} na ${formatCents(current.hourlyEur)}. Svi podaci su u tablici ispod grafikona.`}
+      points={points}
+      yLabel="€ po satu"
+      xLabel="godina"
+      formatY={(value) => String(value)}
+    />
+    <p class="chart-note">Prazan kružić označava vrijednost u provjeri (2021.).</p>
+    <SourceNote
+      sources={[{ href: wageSource, label: 'Minimalna studentska satnica, markobozac.com' }]}
+    />
+  </section>
+
+  <section>
+    <h2>Svi iznosi po godinama</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Tablica satnica po godinama">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Godina</th>
+            <th scope="col">Minimalna bruto mjesečna plaća (EUR)</th>
+            <th scope="col">Minimalna bruto mjesečna plaća (HRK)</th>
+            <th scope="col">Satnica (EUR)</th>
+            <th scope="col">Satnica (HRK)</th>
+            <th scope="col">Promjena</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            wageRows.map((row) => (
+              <tr>
+                <th scope="row">{row.year}.</th>
+                <td>{formatCents(row.monthlyEur)}</td>
+                <td>{row.monthlyHrk === null ? '–' : formatCents(row.monthlyHrk, 'HRK')}</td>
+                <td>
+                  {formatCents(row.hourlyEur)}
+                  {row.toConfirm && <span class="note">{checking}</span>}
+                </td>
+                <td>
+                  {row.hourlyHrk === null ? '–' : formatCents(row.hourlyHrk, 'HRK')}
+                  {row.toConfirm && <span class="note">{checking}</span>}
+                </td>
+                <td>{row.change === null ? '–' : signed(row.change)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Objavljena satnica za 2021. ne slaže se s pravilom: 4.250,00 kn / 160 daje 26,56 kn, a ne
+      25,56 kn. Prikazujemo objavljenu vrijednost dok je ne potvrdimo, pa su i promjene za 2021. i
+      2022. privremene.
+    </p>
+    <SourceNote
+      sources={[{ href: wageSource, label: 'Minimalna studentska satnica, markobozac.com' }]}
+      note="postotke promjene izračunala je Sumirra iz satnice u eurima"
+    />
+  </section>
+
+  <section>
+    <h2>Kako se satnica određuje</h2>
+    <p>
+      Zakon o obavljanju studentskih poslova (NN 96/2018) ne propisuje fiksni iznos satnice, nego
+      pravilo po kojem se ona računa. Vlada do 31. listopada uredbom određuje minimalnu bruto plaću
+      za iduću godinu. Ministarstvo znanosti i obrazovanja zatim u roku od 15 dana objavljuje
+      minimalnu studentsku satnicu: minimalna bruto mjesečna plaća podijeli se sa 160 sati.
+    </p>
+    <p>
+      Prosječan mjesec ima oko 172 radna sata, više od 160 iz formule. Zato je satnica nešto viša
+      nego što bi bila uz stvarni prosjek, što ide u korist studentima.
+    </p>
+    <p>
+      Nacrt zakona dopuštao je studentskim centrima da na svojem području odrede viši minimum. Ta je
+      odredba u konačnom zakonu ispuštena, pa ista najniža satnica vrijedi u cijeloj Hrvatskoj.
+    </p>
+    <SourceNote
+      sources={[{ href: wageSource, label: 'Minimalna studentska satnica, markobozac.com' }]}
+    />
+    <p><a href={calculatorLink}>Izračunaj trošak ugovora s minimalnom satnicom</a></p>
+  </section>
+</Base>
+
+<style>
+  .figure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--s3);
+  }
+  .figure strong {
+    font-size: var(--text-figure);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .figure span {
+    font-size: var(--text-l);
+  }
+  .chart-note {
+    color: var(--ink-soft);
+    font-size: var(--text-s);
+  }
+  table {
+    min-width: 44rem;
+  }
+</style>

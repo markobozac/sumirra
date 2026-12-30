@@ -1,0 +1,15 @@
+{
+  "label": "Izvedeno iz izvješća SC Zagreb i vodiča 'Studentski ugovor: porezi i obračun'. Nije pravno potvrđeno.",
+  "source": "https://markobozac.com/ekonomija/studentski-ugovor-porezi-obracun/",
+  "client_rates": {
+    "pension": 0.05,
+    "health": 0.005,
+    "centre_fee": 0.12,
+    "assembly_fee": 0.005
+  },
+  "years": {
+    "2024": { "tax_free_limit": 10080, "dependent_limit": null, "default_tax_rate": 0.20 },
+    "2025": { "tax_free_limit": 10800, "dependent_limit": 3600, "default_tax_rate": 0.20 },
+    "2026": { "tax_free_limit": 12000, "dependent_limit": 3600, "dependent_limit_flag": "to_confirm", "default_tax_rate": 0.20 }
+  }
+}

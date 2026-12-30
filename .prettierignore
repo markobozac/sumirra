@@ -1,0 +1,12 @@
+dist
+.astro
+package-lock.json
+# Original reports (macOS stores the accents decomposed, hence the wildcard).
+SC Izvje*/
+test-results
+playwright-report
+# Source documents supplied by the owner; keep byte-for-byte.
+*.md
+data
+# Copied verbatim from SUMIRRA_SPEC.md.
+src/data

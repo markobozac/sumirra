@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import params from '../data/calc-params.json';
+import { wageSource } from '../lib/wages';
+---
+
+<Base
+  title="O projektu"
+  description="Što je Sumirra, kako računamo i odakle dolaze podaci o studentskom radu."
+>
+  <h1>O projektu</h1>
+  <section>
+    <p class="lede">
+      Sumirra je javna stranica o studentskom radu i zaradi u Hrvatskoj. Cilj je da podaci koje
+      studentski centri već objavljuju budu pretraživi, usporedivi i razumljivi.
+    </p>
+  </section>
+  <section>
+    <h2>Metoda</h2>
+    <p>
+      Uz svaki broj navodimo izvor. Vrijednosti koje nisu potvrđene ili se ne slažu s pravilom
+      prikazujemo onako kako su objavljene i jasno ih označavamo. Ne ispravljamo ih prešutno.
+    </p>
+    <p>
+      Kalkulator računa u centima i zaokružuje svaku stavku na cent. Stope su izvedene iz izvješća
+      Studentskog centra u Zagrebu i vodiča o studentskom ugovoru te nisu pravno potvrđene. Iznosi
+      do 2022. izvorno su u kunama i preračunati po tečaju 7,5345 kn za euro.
+    </p>
+  </section>
+  <section>
+    <h2>Izvori</h2>
+    <ul>
+      <li><a href={wageSource}>Minimalna studentska satnica</a>, markobozac.com</li>
+      <li><a href={params.source}>Studentski ugovor: porezi i obračun</a>, markobozac.com</li>
+      <li>Godišnja izvješća studentskih centara, koja ćemo objaviti uz podatke po centrima</li>
+      <li>Zakon o obavljanju studentskih poslova (NN 96/2018)</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Kontakt</h2>
+    <p>
+      Za pitanja, ispravke i prijedloge javi se putem stranice
+      <a href="https://markobozac.com/">markobozac.com</a>.
+    </p>
+  </section>
+</Base>
+
+<style>
+  ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+</style>

@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import SourceNote from '../components/SourceNote.astro';
+import { formatCents } from '../lib/money';
+import { wageFor, wageSource } from '../lib/wages';
+
+const current = wageFor(new Date().getFullYear());
+const soon = [
+  ['Naručitelji', 'Tko zapošljava studente, preko kojeg centra i u kojim godinama.'],
+  ['Studentski centri', 'Naknade, ulaganja i projekti za svaki centar.'],
+  ['Pregled po godinama', 'Ugovori, zarada i sati, uz jasnu oznaku gdje podataka nema.'],
+] as const;
+---
+
+<Base
+  title="Sumirra: studentski rad u Hrvatskoj u brojkama"
+  description="Kalkulator studentskog ugovora, minimalna studentska satnica i podaci iz izvješća studentskih centara."
+>
+  <section>
+    <h1>Studentski rad u Hrvatskoj, u brojkama</h1>
+    <p class="lede">
+      Studentski centri svake godine objavljuju izvješća o studentskom radu, ali u različitim
+      oblicima i često kao skenove. Sumirra ih skuplja na jednom mjestu, uz izvor za svaki broj,
+      kako bi studenti, novinari i donositelji odluka mogli vidjeti tko zapošljava studente, koliko
+      to stoji i kamo odlaze naknade.
+    </p>
+  </section>
+
+  <section class="tools" aria-label="Alati">
+    <a class="card" href="/kalkulator/">
+      <h2>Kalkulator studentskog ugovora</h2>
+      <p>Koliko plaća naručitelj, koliko dobivaš ti i koliko je preostalo do poreznih pragova.</p>
+    </a>
+    <a class="card" href="/minimalna-satnica/">
+      <h2>Minimalna studentska satnica</h2>
+      <p>
+        U {current.year}. iznosi {formatCents(current.hourlyEur)} neto po satu. Pogledaj sve iznose od
+        2018.
+      </p>
+    </a>
+  </section>
+  <SourceNote
+    sources={[{ href: wageSource, label: 'Minimalna studentska satnica, markobozac.com' }]}
+  />
+
+  <section>
+    <h2>Uskoro</h2>
+    <ul class="soon">
+      {
+        soon.map(([title, text]) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .tools,
+  .soon {
+    display: grid;
+    gap: var(--s3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+  .card {
+    display: grid;
+    gap: var(--s2);
+    align-content: start;
+    padding: var(--s4);
+    border-radius: var(--radius);
+    background: var(--accent-wash);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .card h2 {
+    color: var(--accent-strong);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .card:hover {
+    background: #cce0f8;
+  }
+  .soon {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .soon li {
+    padding-top: var(--s3);
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+  }
+  .soon h3 {
+    color: var(--ink);
+  }
+</style>

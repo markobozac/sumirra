@@ -1,0 +1,27 @@
+---
+interface Props {
+  sources: Array<{ href: string; label: string }>;
+  /** Sentence after the sources, for example how a figure was derived. */
+  note?: string;
+}
+const { sources, note } = Astro.props;
+---
+
+<p class="source">
+  Izvor: {
+    sources.map(({ href, label }, i) => (
+      <Fragment>
+        {i > 0 && ', '}
+        <a href={href}>{label}</a>
+      </Fragment>
+    ))
+  }
+  {note && <span>({note})</span>}
+</p>
+
+<style>
+  .source {
+    color: var(--ink-soft);
+    font-size: var(--text-s);
+  }
+</style>

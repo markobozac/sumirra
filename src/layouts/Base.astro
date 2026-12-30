@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const nav = [
+  ['/kalkulator/', 'Kalkulator'],
+  ['/minimalna-satnica/', 'Minimalna satnica'],
+  ['/o-projektu/', 'O projektu'],
+] as const;
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const fullTitle = here === '/' ? title : `${title} | Sumirra`;
+---
+
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="hr_HR" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/">Sumirra</a>
+        <nav aria-label="Glavna navigacija">
+          {
+            nav.map(([href, label]) => (
+              <a href={href} aria-current={here === href ? 'page' : undefined}>
+                {label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+    <main id="sadrzaj" class="wrap" tabindex="-1">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        <p>
+          Sumirra objavljuje podatke o studentskom radu u Hrvatskoj. Stranica ne koristi kolačiće ni
+          praćenje.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  header {
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: var(--s4);
+    padding-block: var(--s2);
+  }
+  .brand {
+    color: var(--ink);
+    font-size: 1.375rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    padding-block: var(--s2);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--s4);
+  }
+  nav a {
+    padding-block: var(--s2);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.9688rem;
+  }
+  nav a:hover,
+  nav a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--accent);
+  }
+  main:focus {
+    outline: none;
+  }
+  footer {
+    background: var(--surface-sunken);
+    color: var(--ink-soft);
+    font-size: var(--text-s);
+    padding-block: var(--s4);
+  }
+</style>

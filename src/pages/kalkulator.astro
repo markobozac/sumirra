@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import Calculator, { supportedYear } from '../components/Calculator';
+import SourceNote from '../components/SourceNote.astro';
+import params from '../data/calc-params.json';
+import { formatCents, formatPercent, toCents } from '../lib/money';
+import { wageFor, wageSource } from '../lib/wages';
+
+const rates = params.client_rates;
+const rateRows = [
+  ['MIO I. stup', rates.pension],
+  ['Zdravstveno', rates.health],
+  ['Naknada studentskom centru', rates.centre_fee],
+  ['Naknada studentskom zboru', rates.assembly_fee],
+] as const;
+const years = Object.entries(params.years);
+---
+
+<Base
+  title="Kalkulator studentskog ugovora"
+  description="Izračunaj koliko naručitelj plaća, koliko student dobiva i koliko je preostalo do poreznih pragova."
+>
+  <section>
+    <h1>Kalkulator studentskog ugovora</h1>
+    <p class="lede">
+      Koliko ugovor stoji naručitelja, koliko dolazi studentu i koliko još možeš zaraditi prije
+      poreza.
+    </p>
+  </section>
+
+  <noscript>
+    <style>
+      .calculator {
+        display: none !important;
+      }
+    </style>
+    <p>
+      Za izračun je potreban JavaScript. Bez njega možeš koristiti stope i pragove iz tablica u
+      nastavku.
+    </p>
+  </noscript>
+
+  <Calculator client:load defaultYear={supportedYear(new Date().getFullYear())} />
+
+  <section>
+    <p>{params.label}</p>
+    <SourceNote
+      sources={[
+        { href: params.source, label: 'Studentski ugovor: porezi i obračun, markobozac.com' },
+      ]}
+    />
+    <p><strong>Informativni izračun, nije pravni ni porezni savjet.</strong></p>
+    <p>
+      Iznosi su bez PDV-a, gdje je primjenjiv. Kalkulator ne računa višu stopu poreza na dohodak ni
+      druge naknade i prava koja ovise o primicima.
+    </p>
+  </section>
+
+  <section>
+    <h2>Stope i godišnji pragovi</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Tablica stopa">
+      <table>
+        <caption>Što naručitelj plaća povrh neto iznosa</caption>
+        <thead><tr><th scope="col">Stavka</th><th scope="col">Stopa na neto iznos</th></tr></thead>
+        <tbody>
+          {
+            rateRows.map(([label, rate]) => (
+              <tr>
+                <th scope="row">{label}</th>
+                <td>{formatPercent(rate)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Tablica godišnjih pragova">
+      <table>
+        <caption>Pragovi i najniža satnica po godinama</caption>
+        <thead>
+          <tr>
+            <th scope="col">Godina</th>
+            <th scope="col">Neoporezivi prag</th>
+            <th scope="col">Prag za uzdržavanog člana</th>
+            <th scope="col">Zadana stopa poreza</th>
+            <th scope="col">Minimalna satnica</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            years.map(([year, row]) => (
+              <tr>
+                <th scope="row">{year}.</th>
+                <td>{formatCents(toCents(row.tax_free_limit))}</td>
+                <td>
+                  {row.dependent_limit === null
+                    ? 'podatak nije dostupan'
+                    : formatCents(toCents(row.dependent_limit))}
+                  {'dependent_limit_flag' in row && <span class="note">treba potvrditi</span>}
+                </td>
+                <td>{formatPercent(row.default_tax_rate)}</td>
+                <td>{formatCents(wageFor(Number(year)).hourlyEur)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <SourceNote
+      sources={[
+        { href: params.source, label: 'Studentski ugovor: porezi i obračun, markobozac.com' },
+        { href: wageSource, label: 'Minimalna studentska satnica, markobozac.com' },
+      ]}
+    />
+  </section>
+</Base>

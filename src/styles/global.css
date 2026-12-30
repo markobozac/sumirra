@@ -1,0 +1,121 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 var(--text-m) / 1.6 var(--font);
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--text-xl);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: var(--text-l);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: var(--text-m);
+}
+p {
+  margin: 0;
+  max-width: var(--measure);
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  color: var(--accent-strong);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.wrap {
+  width: 100%;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding-inline: var(--s3);
+}
+main {
+  display: grid;
+  gap: var(--s5);
+  padding-block: var(--s5) var(--s6);
+}
+/* Let grid children shrink, so wide tables scroll inside their own box. */
+main > *,
+section > * {
+  min-width: 0;
+}
+section,
+.prose {
+  display: grid;
+  gap: var(--s3);
+}
+.lede {
+  font-size: 1.1875rem;
+  color: var(--ink-soft);
+}
+.skip {
+  position: absolute;
+  left: -100vw;
+  background: var(--surface);
+  padding: var(--s2) var(--s3);
+}
+.skip:focus {
+  left: var(--s3);
+  z-index: 1;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9375rem;
+}
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: var(--s2);
+}
+th,
+td {
+  padding: var(--s2) var(--s3) var(--s2) 0;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  vertical-align: baseline;
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+thead th {
+  color: var(--ink-soft);
+  font-weight: 600;
+  vertical-align: bottom;
+}
+.note {
+  display: block;
+  color: var(--warn-ink);
+  font-size: var(--text-s);
+}

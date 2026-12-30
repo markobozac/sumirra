@@ -1,0 +1,16 @@
+{
+  "rule": "Minimalna bruto mjesečna plaća / 160 sati",
+  "hrk_per_eur": 7.5345,
+  "source": "https://markobozac.com/ekonomija/minimalna-studentska-satnica/",
+  "years": [
+    { "year": 2018, "monthly_eur": 456.54, "hourly_eur": 2.85, "monthly_hrk": 3439.80, "hourly_hrk": 21.50 },
+    { "year": 2019, "monthly_eur": 497.71, "hourly_eur": 3.11, "monthly_hrk": 3750.00, "hourly_hrk": 23.44 },
+    { "year": 2020, "monthly_eur": 539.19, "hourly_eur": 3.37, "monthly_hrk": 4062.51, "hourly_hrk": 25.39 },
+    { "year": 2021, "monthly_eur": 564.07, "hourly_eur": 3.39, "monthly_hrk": 4250.00, "hourly_hrk": 25.56, "flag": "to_confirm" },
+    { "year": 2022, "monthly_eur": 622.14, "hourly_eur": 3.89, "monthly_hrk": 4687.50, "hourly_hrk": 29.30 },
+    { "year": 2023, "monthly_eur": 700.00, "hourly_eur": 4.37 },
+    { "year": 2024, "monthly_eur": 840.00, "hourly_eur": 5.25 },
+    { "year": 2025, "monthly_eur": 970.00, "hourly_eur": 6.06 },
+    { "year": 2026, "monthly_eur": 1050.00, "hourly_eur": 6.56 }
+  ]
+}
