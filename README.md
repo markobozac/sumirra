@@ -32,3 +32,12 @@ the list in `scripts/sources/locate.py` and run it (Python 3 with PyMuPDF):
 ```bash
 python3 scripts/sources/locate.py
 ```
+
+## Deployment
+
+Every push to `main` runs `.github/workflows/deploy.yml`: checks, tests and the database build, then
+`dist/` is uploaded to https://markobozac.com/studentski-rad/ over encrypted FTP. A failed step stops
+the upload. The site only works in that folder; to move it, change `base` in `astro.config.mjs`.
+
+The FTP account `sumirra@markobozac.com` must stay limited to the `studentski-rad` folder, because the
+upload deletes files that are not in `dist/`. Its password is the repository secret `FTP_PASSWORD`.

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { link } from '../lib/paths';
 
 interface Props {
   title: string;
@@ -7,12 +8,12 @@ interface Props {
 }
 const { title, description } = Astro.props;
 const nav = [
-  ['/kalkulator/', 'Kalkulator'],
-  ['/minimalna-satnica/', 'Minimalna satnica'],
-  ['/o-projektu/', 'O projektu'],
+  [link('/kalkulator/'), 'Kalkulator'],
+  [link('/minimalna-satnica/'), 'Minimalna satnica'],
+  [link('/o-projektu/'), 'O projektu'],
 ] as const;
 const here = Astro.url.pathname.replace(/\/?$/, '/');
-const fullTitle = here === '/' ? title : `${title} | Sumirra`;
+const fullTitle = here === link('/') ? title : `${title} | Sumirra`;
 ---
 
 <!doctype html>
@@ -26,13 +27,13 @@ const fullTitle = here === '/' ? title : `${title} | Sumirra`;
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="hr_HR" />
     <meta property="og:type" content="website" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={link('/favicon.svg')} type="image/svg+xml" />
   </head>
   <body>
     <a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
     <header>
       <div class="wrap bar">
-        <a class="brand" href="/">Sumirra</a>
+        <a class="brand" href={link('/')}>Sumirra</a>
         <nav aria-label="Glavna navigacija">
           {
             nav.map(([href, label]) => (

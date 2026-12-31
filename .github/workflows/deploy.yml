@@ -1,0 +1,83 @@
+name: Check and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run db:build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Upload to markobozac.com/studentski-rad
+        env:
+          FTP_USER: sumirra@markobozac.com
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -z "$LFTP_PASSWORD" ]; then
+            echo "::error::Add the repository secret FTP_PASSWORD."
+            exit 1
+          fi
+          test -s dist/index.html
+          cat > ~/.lftprc <<'LFTP'
+          set cmd:fail-exit yes
+          set ftp:ssl-force yes
+          set ftp:ssl-protect-data yes
+          set ssl:verify-certificate yes
+          set net:max-retries 3
+          set net:timeout 30
+          LFTP
+          remote() { lftp --env-password -u "$FTP_USER" -e "$1; bye" nl1-ss106.a2hosting.com; }
+
+          # --delete below must never reach another site on this hosting account.
+          remote 'cls -1a' > remote.txt
+          if grep -qE '(^|/)(public_html|wp-[a-z-]+(\.php)?|index\.php|markobozac)/?$' remote.txt; then
+            echo "::error::The FTP account is not limited to the studentski-rad folder."
+            exit 1
+          fi
+          # Assets first, pages next, old files last: no page ever points to a missing asset.
+          remote 'mirror --reverse --transfer-all --exclude-glob *.html dist/ ./'
+          remote 'mirror --reverse --transfer-all dist/ ./'
+          remote 'mirror --reverse --delete --exclude ^\.ftpquota$ dist/ ./'
+      - name: Check the published page
+        run: |
+          curl -fsS --retry 5 --retry-delay 5 "https://markobozac.com/studentski-rad/?v=$GITHUB_SHA" -o live.html
+          cmp live.html dist/index.html

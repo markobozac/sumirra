@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 
 const pages = [
-  ['/', 'Studentski rad u Hrvatskoj, u brojkama'],
-  ['/kalkulator/', 'Kalkulator studentskog ugovora'],
-  ['/minimalna-satnica/', 'Minimalna studentska satnica kroz godine'],
-  ['/o-projektu/', 'O projektu'],
+  ['./', 'Studentski rad u Hrvatskoj, u brojkama'],
+  ['./kalkulator/', 'Kalkulator studentskog ugovora'],
+  ['./minimalna-satnica/', 'Minimalna studentska satnica kroz godine'],
+  ['./o-projektu/', 'O projektu'],
 ] as const;
 
 for (const [path, heading] of pages) {
@@ -30,7 +30,7 @@ for (const [path, heading] of pages) {
 }
 
 test('calculator loads its inputs from the URL and writes changes back', async ({ page }) => {
-  await page.goto('/kalkulator/?mode=net&iznos=1000&godina=2026&zaradeno=11500&stopa=20');
+  await page.goto('./kalkulator/?mode=net&iznos=1000&godina=2026&zaradeno=11500&stopa=20');
   const student = page.getByRole('region', { name: 'Student dobiva' });
   await expect(student).toContainText('900,00 €');
   await expect(page.getByText('prelaziš neoporezivi prag')).toBeVisible();
@@ -45,7 +45,7 @@ test('calculator loads its inputs from the URL and writes changes back', async (
 });
 
 test('modes work from the keyboard', async ({ page }) => {
-  await page.goto('/kalkulator/?mode=net&iznos=7.12&godina=2026');
+  await page.goto('./kalkulator/?mode=net&iznos=7.12&godina=2026');
   await expect(page.getByLabel('Iznos na ugovoru, neto')).toHaveValue('7,12');
   await page.getByRole('radio', { name: 'Budžet naručitelja' }).focus();
   await page.keyboard.press('ArrowDown');
@@ -54,16 +54,31 @@ test('modes work from the keyboard', async ({ page }) => {
 });
 
 test('the wage page links to the calculator in hourly mode', async ({ page }) => {
-  await page.goto('/minimalna-satnica/');
+  await page.goto('./minimalna-satnica/');
   await expect(page.getByRole('row', { name: /^2021\./ })).toContainText('vrijednost u provjeri');
   await page.getByRole('link', { name: /Izračunaj trošak/ }).click();
   await expect(page.getByRole('radio', { name: 'Satnica' })).toBeChecked();
 });
 
+test('every internal link and asset exists under the site folder', async ({ page, request }) => {
+  for (const [path] of pages) {
+    await page.goto(path);
+    const urls = await page
+      .locator('a[href], link[href], script[src]')
+      .evaluateAll((nodes) =>
+        nodes.map((n) => (n as HTMLAnchorElement).href || (n as HTMLScriptElement).src),
+      );
+    for (const url of new Set(urls.filter((u) => new URL(u).hostname === '127.0.0.1'))) {
+      expect(new URL(url).pathname).toMatch(/^\/studentski-rad\//);
+      expect((await request.get(url)).status(), url).toBe(200);
+    }
+  }
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('the calculator page shows rates and limits, not a dead form', async ({ page }) => {
-    await page.goto('/kalkulator/');
+    await page.goto('./kalkulator/');
     await expect(page.getByLabel('Godina', { exact: true })).toBeHidden();
     await expect(page.getByRole('cell', { name: '12.000,00 €' })).toBeVisible();
     await expect(page.getByRole('cell', { name: 'podatak nije dostupan' })).toBeVisible();

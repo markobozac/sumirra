@@ -1,4 +1,5 @@
 ---
+import { link } from '../lib/paths';
 import Base from '../layouts/Base.astro';
 import LineChart from '../components/LineChart.astro';
 import SourceNote from '../components/SourceNote.astro';
@@ -10,7 +11,9 @@ const first = wageFor(2018);
 const sinceFirst = current.hourlyEur / first.hourlyEur - 1;
 const checking = 'vrijednost u provjeri';
 const signed = (ratio: number) => formatPercent(ratio, 1, true);
-const calculatorLink = `/kalkulator/?mode=hourly&iznos=${current.hourlyEur / 100}&godina=${current.year}`;
+const calculatorLink = link(
+  `/kalkulator/?mode=hourly&iznos=${current.hourlyEur / 100}&godina=${current.year}`,
+);
 const points = wageRows.map((row) => ({
   x: row.year,
   y: row.hourlyEur / 100,

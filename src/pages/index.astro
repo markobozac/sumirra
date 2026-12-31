@@ -1,4 +1,5 @@
 ---
+import { link } from '../lib/paths';
 import Base from '../layouts/Base.astro';
 import SourceNote from '../components/SourceNote.astro';
 import { formatCents } from '../lib/money';
@@ -27,11 +28,11 @@ const soon = [
   </section>
 
   <section class="tools" aria-label="Alati">
-    <a class="card" href="/kalkulator/">
+    <a class="card" href={link('/kalkulator/')}>
       <h2>Kalkulator studentskog ugovora</h2>
       <p>Koliko plaća naručitelj, koliko dobivaš ti i koliko je preostalo do poreznih pragova.</p>
     </a>
-    <a class="card" href="/minimalna-satnica/">
+    <a class="card" href={link('/minimalna-satnica/')}>
       <h2>Minimalna studentska satnica</h2>
       <p>
         U {current.year}. iznosi {formatCents(current.hourlyEur)} neto po satu. Pogledaj sve iznose od
