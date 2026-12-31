@@ -1,0 +1,113 @@
+---
+/** Investments by activity and type (F5). The total is computed, so it can be checked by hand. */
+import type { Quality } from '../db/schema';
+import { investments, investmentItems } from '../lib/data';
+import { formatCents } from '../lib/money';
+import Fig from './Fig.astro';
+import FlagLegend from './FlagLegend.astro';
+interface Props {
+  centreId: string;
+}
+const { centreId } = Astro.props;
+const own = investments.filter((i) => i.centreId === centreId);
+const years = [...new Set(own.map((i) => i.year))].sort();
+const ORDER = ['prehrana', 'smještaj', 'posredovanje', 'kulturno-zabavna', 'sportsko-rekreacijska'];
+const label = (i: { activity: string; type: string | null }) =>
+  i.type ? `${i.activity}, ${i.type}` : i.activity;
+const labels = [...new Set(own.map(label))].sort(
+  (a, b) =>
+    ORDER.findIndex((o) => a.startsWith(o)) - ORDER.findIndex((o) => b.startsWith(o)) ||
+    a.localeCompare(b, 'hr'),
+);
+const items = investmentItems.filter((i) => i.centreId === centreId);
+const itemYears = [...new Set(items.map((i) => i.year))].sort((a, b) => b - a);
+const parent = new Map(own.map((i) => [i.id, i]));
+const used: Quality[] = [...own.map((i) => i.quality), 'calculated'];
+---
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Ulaganja po godinama">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Djelatnost i vrsta</th>
+        {years.map((year) => <th scope="col">{year}.</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        labels.map((name) => (
+          <tr>
+            <th scope="row" class="text">
+              {name}
+            </th>
+            {years.map((year) => {
+              const row = own.find((i) => i.year === year && label(i) === name);
+              return (
+                <td>
+                  {row ? (
+                    <Fig text={formatCents(row.amountEur)} source={row} />
+                  ) : (
+                    <span class="missing">–</span>
+                  )}
+                </td>
+              );
+            })}
+          </tr>
+        ))
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">Zbroj <span class="flag">izračunato</span></th>
+        {
+          years.map((year) => (
+            <td>
+              {formatCents(
+                own.filter((i) => i.year === year).reduce((sum, i) => sum + i.amountEur, 0),
+              )}
+            </td>
+          ))
+        }
+      </tr>
+    </tfoot>
+  </table>
+</div>
+<FlagLegend used={used} />
+{
+  itemYears.map((year) => (
+    <details>
+      <summary>Pojedinačne stavke za {year}.</summary>
+      <p class="hint">
+        Stavke su strojno preuzete iz tablice u izvješću i nisu pojedinačno provjerene. Opisi mogu
+        biti krnji.
+      </p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label={`Stavke za ${year}.`}>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Opis</th>
+              <th scope="col">Djelatnost i vrsta</th>
+              <th scope="col">Iznos</th>
+            </tr>
+          </thead>
+          <tbody>
+            {items
+              .filter((i) => i.year === year)
+              .map((item) => {
+                const group = parent.get(item.investmentId);
+                return (
+                  <tr>
+                    <td class="text">{item.description ?? 'bez opisa u izvoru'}</td>
+                    <td>{group && label(group)}</td>
+                    <td>
+                      <Fig text={formatCents(item.amountEur)} source={item} plain />
+                    </td>
+                  </tr>
+                );
+              })}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  ))
+}

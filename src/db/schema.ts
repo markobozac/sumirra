@@ -320,6 +320,7 @@ export const minHourlyWage = sqliteTable('min_hourly_wage', {
 export interface CalcRates {
   client_rates: { pension: number; health: number; centre_fee: number; assembly_fee: number };
   tax_free_limit: number;
+  tax_free_limit_flag?: string;
   dependent_limit: number | null;
   dependent_limit_flag?: string;
   default_tax_rate: number;

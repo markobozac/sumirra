@@ -1,10 +1,10 @@
 ---
-import Base from '../layouts/Base.astro';
-import Calculator, { supportedYear } from '../components/Calculator';
-import SourceNote from '../components/SourceNote.astro';
-import params from '../data/calc-params.json';
-import { formatCents, formatPercent, toCents } from '../lib/money';
-import { wageFor, wageSource } from '../lib/wages';
+import Base from '../../layouts/Base.astro';
+import Calculator, { supportedYear } from '../../components/Calculator';
+import SourceNote from '../../components/SourceNote.astro';
+import params from '../../data/calc-params.json';
+import { formatCents, formatPercent, toCents } from '../../lib/money';
+import { wageFor, wageSource } from '../../lib/wages';
 
 const rates = params.client_rates;
 const rateRows = [
@@ -91,7 +91,10 @@ const years = Object.entries(params.years);
             years.map(([year, row]) => (
               <tr>
                 <th scope="row">{year}.</th>
-                <td>{formatCents(toCents(row.tax_free_limit))}</td>
+                <td>
+                  {formatCents(toCents(row.tax_free_limit))}
+                  {'tax_free_limit_flag' in row && <span class="note">treba potvrditi</span>}
+                </td>
                 <td>
                   {row.dependent_limit === null
                     ? 'podatak nije dostupan'

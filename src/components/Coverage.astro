@@ -1,0 +1,58 @@
+---
+/** Which documents the collection holds, per year. */
+import { documents, DOCUMENT_TYPES, years } from '../lib/data';
+import { link } from '../lib/paths';
+interface Props {
+  centreId: string;
+}
+const { centreId } = Astro.props;
+const kinds = [
+  ['art5', 'Izvješće po čl. 5. (ugovori, naknada)'],
+  ['list', 'Popis naručitelja'],
+  ['art14', 'Izvješće po čl. 14. (trošenje naknade)'],
+  ['questionnaire', 'Upitnik ministarstva (studenti, zarada)'],
+] as const;
+const own = documents.filter((d) => d.centreId === centreId);
+---
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Pokrivenost po godinama">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Dokument</th>
+        {years.map((year) => <th scope="col">{year}.</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        kinds.map(([type, label]) => (
+          <tr>
+            <th scope="row" class="text">
+              {label}
+            </th>
+            {years.map((year) => {
+              const document = own.find((d) => d.reportType === type && d.year === year);
+              return (
+                <td>
+                  {document ? (
+                    <a
+                      href={link(`/podaci/#${document.anchor}`)}
+                      aria-label={`da, ${DOCUMENT_TYPES[type].label} za ${year}.`}
+                    >
+                      da
+                    </a>
+                  ) : (
+                    <span class="missing">nema</span>
+                  )}
+                </td>
+              );
+            })}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+<p class="hint">
+  „Nema” znači da dokument nije u našoj zbirci, a ne nužno da ga centar nije objavio.
+</p>

@@ -4,7 +4,7 @@ import wageData from '../data/min-hourly-wage.json';
 import { applyRate, divRound, toBasisPoints, toCents, toScaled } from './money';
 
 export type Mode = 'net' | 'budget' | 'hourly';
-export type Year = 2024 | 2025 | 2026;
+export type Year = 2024 | 2025 | 2026 | 2027;
 
 export interface CalcInput {
   mode: Mode;
@@ -55,6 +55,7 @@ export type CalcOutcome = { ok: true; result: CalcResult } | { ok: false; errors
 
 export interface YearParams {
   tax_free_limit: number;
+  tax_free_limit_flag?: string;
   dependent_limit: number | null;
   dependent_limit_flag?: string;
   default_tax_rate: number;

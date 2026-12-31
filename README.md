@@ -35,9 +35,11 @@ python3 scripts/sources/locate.py
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/deploy.yml`: checks, tests and the database build, then
-`dist/` is uploaded to https://markobozac.com/studentski-rad/ over encrypted FTP. A failed step stops
-the upload. The site only works in that folder; to move it, change `base` in `astro.config.mjs`.
+Every push to `main` runs `.github/workflows/deploy.yml`: checks, the database build and tests, then
+the upload to https://markobozac.com/studentski-rad/ over encrypted FTP. A failed step stops the
+deployment. `scripts/deploy/stage.ts` compares the build with `published-files.txt` on the server and
+sends only changed files, in batches; an interrupted upload continues with the next run. Changing the
+shared layout or styles changes all 33,000 pages, so that upload takes much longer.
 
 The FTP account `sumirra@markobozac.com` must stay limited to the `studentski-rad` folder, because the
-upload deletes files that are not in `dist/`. Its password is the repository secret `FTP_PASSWORD`.
+upload deletes files that are no longer part of the site. Its password is the repository secret `FTP_PASSWORD`.

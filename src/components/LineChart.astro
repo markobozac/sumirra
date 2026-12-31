@@ -1,5 +1,8 @@
 ---
-/** Single-series line chart, drawn at build time. The page must show the same data as a table. */
+/**
+ * Single-series line chart, drawn at build time. The page must show the same data as a table.
+ * A year without a point breaks the line.
+ */
 interface Point {
   x: number;
   y: number;
@@ -11,6 +14,8 @@ interface Point {
   uncertain?: boolean;
 }
 interface Props {
+  /** Needed when a page has more than one chart. */
+  id?: string;
   title: string;
   description: string;
   points: Point[];
@@ -18,24 +23,46 @@ interface Props {
   xLabel: string;
   formatY: (value: number) => string;
 }
-const { title, description, points, yLabel, xLabel, formatY } = Astro.props;
+const { id = 'chart', title, description, points, yLabel, xLabel, formatY } = Astro.props;
 
-const step = 2;
-const yMax = Math.ceil(Math.max(...points.map((p) => p.y)) / step) * step;
-const ticks = Array.from({ length: yMax / step + 1 }, (_, i) => i * step);
+// The smallest step of 1, 2 or 5 times a power of ten that needs at most five grid lines.
+const highest = Math.max(...points.map((p) => p.y));
+const power = 10 ** Math.floor(Math.log10(highest / 5));
+const step = [1, 2, 5, 10].map((n) => n * power).find((s) => highest / s <= 5) ?? highest;
+const yMax = Math.ceil(highest / step) * step;
+const ticks = Array.from({ length: Math.round(yMax / step) + 1 }, (_, i) => i * step);
 const xMin = Math.min(...points.map((p) => p.x));
 const xMax = Math.max(...points.map((p) => p.x));
+const years = Array.from({ length: xMax - xMin + 1 }, (_, i) => xMin + i);
+const runs: Point[][] = [];
+for (const point of points) {
+  const run = runs.at(-1);
+  if (run && run.at(-1)?.x === point.x - 1) run.push(point);
+  else runs.push([point]);
+}
+const labelWidth = Math.max(...ticks.map((tick) => formatY(tick).length)) * 7.5;
 
 // Two drawings, so that text keeps its size on a phone instead of shrinking with the SVG.
 const variants = [
   { name: 'wide', width: 760, height: 340, everyX: 1 },
   { name: 'narrow', width: 328, height: 280, everyX: 2 },
 ].map((v) => {
-  const plot = { left: 44, right: v.width - 26, top: 40, bottom: v.height - 48 };
+  const plot = {
+    left: Math.max(44, labelWidth + 16),
+    right: v.width - 26,
+    top: 40,
+    bottom: v.height - 48,
+  };
   const sx = (x: number) =>
     plot.left + 10 + ((x - xMin) / (xMax - xMin)) * (plot.right - plot.left - 10);
   const sy = (y: number) => plot.bottom - (y / yMax) * (plot.bottom - plot.top);
-  return { ...v, plot, sx, sy, path: points.map((p) => `${sx(p.x)},${sy(p.y)}`).join(' ') };
+  return {
+    ...v,
+    plot,
+    sx,
+    sy,
+    paths: runs.map((run) => run.map((p) => `${sx(p.x)},${sy(p.y)}`).join(' ')),
+  };
 });
 ---
 
@@ -45,10 +72,10 @@ const variants = [
       class={v.name}
       viewBox={`0 0 ${v.width} ${v.height}`}
       role="img"
-      aria-labelledby={`chart-${v.name}-title chart-${v.name}-desc`}
+      aria-labelledby={`${id}-${v.name}-title ${id}-${v.name}-desc`}
     >
-      <title id={`chart-${v.name}-title`}>{title}</title>
-      <desc id={`chart-${v.name}-desc`}>{description}</desc>
+      <title id={`${id}-${v.name}-title`}>{title}</title>
+      <desc id={`${id}-${v.name}-desc`}>{description}</desc>
       <text class="axis" x="0" y="14">
         {yLabel}
       </text>
@@ -60,17 +87,19 @@ const variants = [
           </text>
         </>
       ))}
-      {points
+      {years
         .filter((_, i) => i % v.everyX === 0)
-        .map((p) => (
-          <text class="axis" x={v.sx(p.x)} y={v.plot.bottom + 20} text-anchor="middle">
-            {p.x}.
+        .map((year) => (
+          <text class="axis" x={v.sx(year)} y={v.plot.bottom + 20} text-anchor="middle">
+            {year}.
           </text>
         ))}
       <text class="axis" x={v.plot.right} y={v.height - 6} text-anchor="end">
         {xLabel}
       </text>
-      <polyline class="line" points={v.path} />
+      {v.paths.map((path) => (
+        <polyline class="line" points={path} />
+      ))}
       {points.map((p, i) => (
         <g>
           <circle
@@ -86,7 +115,7 @@ const variants = [
             <text
               class="value"
               x={v.sx(p.x) - (i === 0 ? 5 : 0)}
-              y={v.sy(p.y) - 14}
+              y={v.sy(p.y) + (i === 0 && p.y < (points[1]?.y ?? 0) ? 24 : -14)}
               text-anchor={i === 0 ? 'start' : 'end'}
             >
               {p.label}

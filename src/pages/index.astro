@@ -3,13 +3,29 @@ import { link } from '../lib/paths';
 import Base from '../layouts/Base.astro';
 import SourceNote from '../components/SourceNote.astro';
 import { formatCents } from '../lib/money';
-import { wageFor, wageSource } from '../lib/wages';
+import { centres, clients, lastYear, valueOf, yearTotal } from '../lib/data';
+import { formatNumber } from '../lib/format';
+import { wageFor, wageSources } from '../lib/wages';
 
 const current = wageFor(new Date().getFullYear());
-const soon = [
-  ['Naručitelji', 'Tko zapošljava studente, preko kojeg centra i u kojim godinama.'],
-  ['Studentski centri', 'Naknade, ulaganja i projekti za svaki centar.'],
-  ['Pregled po godinama', 'Ugovori, zarada i sati, uz jasnu oznaku gdje podataka nema.'],
+const contracts = yearTotal(lastYear, 'contractsCount');
+const fee = yearTotal(lastYear, 'fee12Eur');
+const students = valueOf('ZG', lastYear, '3.5');
+const hourly = valueOf('ZG', lastYear, '3.7');
+if (!students || !hourly?.amountEur) throw new Error(`No Zagreb questionnaire for ${lastYear}`);
+const explore = [
+  [link('/narucitelji/'), 'Naručitelji', 'Tko zapošljava studente, preko kojeg centra i kada.'],
+  [link('/centri/'), 'Studentski centri', 'Naknade, ulaganja i projekti za svaki centar.'],
+  [
+    link('/godine/'),
+    'Pregled po godinama',
+    'Ugovori, zarada i sati, uz oznaku gdje podataka nema.',
+  ],
+  [
+    link('/problematika/'),
+    'Zašto ne znamo koliko studenti zarađuju',
+    'Što centri objavljuju, a što nedostaje.',
+  ],
 ] as const;
 ---
 
@@ -40,17 +56,62 @@ const soon = [
       </p>
     </a>
   </section>
-  <SourceNote
-    sources={[{ href: wageSource, label: 'Minimalna studentska satnica, markobozac.com' }]}
-  />
+  <SourceNote sources={wageSources} />
 
   <section>
-    <h2>Uskoro</h2>
-    <ul class="soon">
+    <h2>Pronađi naručitelja</h2>
+    <form class="find" role="search" action={link('/narucitelji/')} method="get">
+      <label for="q">Naziv ili mjesto</label>
+      <input id="q" name="q" type="search" autocomplete="off" maxlength="100" />
+      <button type="submit">Traži</button>
+    </form>
+    <p class="hint">
+      {formatNumber(clients.length)} naručitelja iz <a href={link('/podaci/#dokumenti')}>
+        popisa studentskih centara
+      </a>
+    </p>
+  </section>
+
+  <section>
+    <h2>Studentski rad u {lastYear}.</h2>
+    <dl class="facts">
+      <div>
+        <dt>Posredovanja, {contracts.centres} od {centres.length} centara</dt>
+        <dd>{formatNumber(contracts.value)}</dd>
+      </div>
+      <div>
+        <dt>Naknada od 12 %, {fee.centres} od {centres.length} centara</dt>
+        <dd>{formatCents(fee.value)}</dd>
+      </div>
+      <div>
+        <dt>Isplaćeni studenti, samo Zagreb</dt>
+        <dd>{formatNumber(students.value ?? 0)}</dd>
+      </div>
+      <div>
+        <dt>Prosječna neto satnica, samo Zagreb</dt>
+        <dd>{formatCents(hourly.amountEur)}</dd>
+      </div>
+    </dl>
+    <SourceNote
+      sources={[
+        {
+          href: link(`/godine/${lastYear}/`),
+          label: `izvješća studentskih centara za ${lastYear}.`,
+        },
+      ]}
+      note="zbrojeve je izračunala Sumirra"
+    />
+  </section>
+
+  <section>
+    <h2>Podaci</h2>
+    <ul class="explore">
       {
-        soon.map(([title, text]) => (
+        explore.map(([href, title, text]) => (
           <li>
-            <h3>{title}</h3>
+            <h3>
+              <a href={href}>{title}</a>
+            </h3>
             <p>{text}</p>
           </li>
         ))
@@ -61,7 +122,7 @@ const soon = [
 
 <style>
   .tools,
-  .soon {
+  .explore {
     display: grid;
     gap: var(--s3);
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
@@ -85,17 +146,45 @@ const soon = [
   .card:hover {
     background: #cce0f8;
   }
-  .soon {
+  .explore {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .soon li {
+  .explore li {
     padding-top: var(--s3);
     border-top: 1px solid var(--line);
     color: var(--ink-soft);
   }
-  .soon h3 {
-    color: var(--ink);
+  .find {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--s2);
+    max-width: var(--measure);
+  }
+  .find label {
+    grid-column: 1 / -1;
+    font-size: var(--text-s);
+    font-weight: 600;
+  }
+  .find input,
+  .find button {
+    min-height: 2.75rem;
+    min-width: 0;
+    padding: var(--s2) 0.75rem;
+    border: 1px solid var(--line-control);
+    border-radius: var(--radius);
+    font: inherit;
+  }
+  .find button {
+    padding-inline: var(--s4);
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--surface);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .find button:hover {
+    background: var(--accent-strong);
   }
 </style>

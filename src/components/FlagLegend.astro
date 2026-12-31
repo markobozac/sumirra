@@ -1,0 +1,21 @@
+---
+/** Explains the markers used on a page. */
+import { QUALITIES, type Quality } from '../db/schema';
+import { QUALITY_LABELS } from '../lib/format';
+interface Props {
+  used: Iterable<Quality>;
+}
+const used = new Set(Astro.props.used);
+const labels = QUALITIES.filter((q) => used.has(q)).flatMap((q) => QUALITY_LABELS[q] ?? []);
+---
+
+<p class="hint">
+  Svaki broj vodi na dokument iz kojeg je preuzet.
+  {
+    labels.map((label) => (
+      <>
+        <span class="flag">{label.short}</span> {label.long}{' '}
+      </>
+    ))
+  }
+</p>

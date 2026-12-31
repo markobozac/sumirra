@@ -1,0 +1,217 @@
+---
+import Base from '../../layouts/Base.astro';
+import { centreName, DOCUMENT_TYPES, files, lists } from '../../lib/data';
+import { formatNumber, QUALITY_LABELS } from '../../lib/format';
+
+const FORMATS = { text_pdf: 'PDF s tekstom', scan: 'sken', xlsx: 'Excel', html: 'web' } as const;
+const metrics: Array<[string, string, string]> = [
+  [
+    'Posredovanja',
+    'Isplaćeni ugovori o djelu studenata u godini („broj posredovanja”).',
+    'Izvješće po čl. 5. Zagreb u upitniku za 2022. navodi nešto manji broj nego u dopisu; prikazujemo dopis.',
+  ],
+  [
+    'Aktivni naručitelji',
+    'Naručitelji koji su te godine koristili posredovanje.',
+    'Navode ih Zagreb, Rijeka i Pula. Može se razlikovati od broja redaka na popisu.',
+  ],
+  [
+    'Isplaćeni studenti',
+    'Osobe kojima je isplaćen barem jedan ugovor u godini.',
+    'Samo Zagreb. Osoba koja radi preko dva centra broji se u svakom.',
+  ],
+  [
+    'Članovi',
+    'Osobe registrirane u centru na zadani dan.',
+    'Samo Zagreb. Nije isto što i isplaćeni studenti.',
+  ],
+  ['Isplaćeno neto', 'Ukupan neto iznos isplaćen studentima.', 'Samo Zagreb, upitnik 4.2.'],
+  [
+    'Uplaćeno posredniku',
+    'Ukupan iznos koji su naručitelji platili centru.',
+    'Samo Zagreb, upitnik 4.1. Oko 1,18 puta više od neto isplate.',
+  ],
+  [
+    'Naknada 12 %',
+    'Prihod centra od osnovne naknade za posredovanje.',
+    'Gdje izvješće ne navodi osnovicu, iznos nosi oznaku.',
+  ],
+  [
+    'Naknada 0,5 %',
+    'Prihod od naknade namijenjene studentskim projektima.',
+    'Osijek od 2023. navodi jedan iznos koji ovdje vodimo uz oznaku.',
+  ],
+  [
+    'Naknada po posredovanju',
+    'Naknada od 12 % podijeljena s brojem posredovanja.',
+    'Izračunala Sumirra. Preuzima oznaku naknade.',
+  ],
+  [
+    'Prosječna satnica',
+    'Prosječan neto iznos po satu.',
+    'Samo Zagreb. Vrijednosti za 2023. i 2024. ne slažu se s drugim podacima i označene su.',
+  ],
+  [
+    'Neto po studentu u godini',
+    'Isplaćeno neto podijeljeno s brojem isplaćenih studenata.',
+    'Izračunala Sumirra za Zagreb. Ne vidi zaradu preko drugih centara.',
+  ],
+  [
+    'Mjesto na popisu',
+    'Redni broj na popisu koji je centar poredao po važnosti.',
+    'U abecednim popisima redni broj ne znači ništa, pa ga ne koristimo za poredak.',
+  ],
+];
+const sorted = [...files].sort(
+  ([a], [b]) =>
+    (a?.centreId ?? '').localeCompare(b?.centreId ?? '') || (a?.year ?? 0) - (b?.year ?? 0),
+);
+const rowsOf = (id: number) => lists.find((l) => l.document.id === id)?.rows;
+---
+
+<Base
+  title="Podaci i izvori"
+  description="Značenje pokazatelja, oznake kvalitete i popis izvornih izvješća studentskih centara."
+>
+  <section>
+    <h1>Podaci i izvori</h1>
+    <p class="lede">Što koji broj znači, koliko je pouzdan i iz kojeg je dokumenta.</p>
+  </section>
+
+  <section id="pojmovi">
+    <h2>Pokazatelji</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Značenje pokazatelja">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Pokazatelj</th>
+            <th scope="col" class="text">Značenje</th>
+            <th scope="col" class="text">Izvor i ograničenja</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            metrics.map(([name, definition, caveat]) => (
+              <tr>
+                <th scope="row">{name}</th>
+                <td class="text">{definition}</td>
+                <td class="text">{caveat}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="oznake">
+    <h2>Oznake</h2>
+    <p>Broj bez oznake pročitan je izravno iz dokumenta.</p>
+    <dl class="flags">
+      {
+        Object.values(QUALITY_LABELS).map(
+          (label) =>
+            label && (
+              <div>
+                <dt>
+                  <span class="flag">{label.short}</span>
+                </dt>
+                <dd>{label.long}</dd>
+              </div>
+            ),
+        )
+      }
+      <div>
+        <dt><span class="flag">sporno</span></dt>
+        <dd>
+          Vrijednost se ne slaže s drugim podacima u istom izvoru. Prikazana je kako je objavljena.
+        </dd>
+      </div>
+    </dl>
+    <p>
+      Iznosi do 2022. izvorno su u kunama i preračunati po fiksnom tečaju 7,5345 kn za euro. Od
+      2023. su u eurima.
+    </p>
+  </section>
+
+  <section id="dokumenti">
+    <h2>Dokumenti</h2>
+    <p>
+      Zbirka ima {files.length} dokumenata studentskih centara. Same datoteke ne objavljujemo jer neke
+      sadrže imena, telefone i e-adrese zaposlenika. Otisak SHA-256 omogućuje provjeru da imaš istu datoteku.
+    </p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Popis dokumenata">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Centar i godina</th>
+            <th scope="col" class="text">Sadržaj</th>
+            <th scope="col">Oblik</th>
+            <th scope="col">Stranica</th>
+            <th scope="col">Zapisa na popisu</th>
+            <th scope="col" class="text">Datoteka i otisak</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            sorted.map((group) => {
+              const [first] = group;
+              if (!first) return null;
+              const rows = group.map((d) => rowsOf(d.id)).find((n) => n !== undefined);
+              return (
+                <tr id={first.anchor}>
+                  <th scope="row">
+                    {centreName(first.centreId)} {first.year}.
+                  </th>
+                  <td class="text">
+                    {group.map((d, i) => (
+                      <span id={i > 0 ? d.anchor : undefined}>
+                        {i > 0 && ', '}
+                        {DOCUMENT_TYPES[d.reportType].label}
+                        {d.part === 'projects' && ' (projekti)'}
+                        {d.part === 'investments' && ' (ulaganja)'}
+                      </span>
+                    ))}
+                  </td>
+                  <td>{first.format && FORMATS[first.format]}</td>
+                  <td>{first.pageCount ?? '–'}</td>
+                  <td>{rows === undefined ? '–' : formatNumber(rows)}</td>
+                  <td class="text file">
+                    {first.storageKey}
+                    <code>{first.fileHash}</code>
+                  </td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .flags {
+    display: grid;
+    gap: var(--s2);
+    margin: 0;
+  }
+  .flags div {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: var(--s2);
+  }
+  .flags dd {
+    margin: 0;
+  }
+  .file {
+    min-width: 18rem;
+    font-size: var(--text-s);
+    overflow-wrap: anywhere;
+  }
+  code {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 0.6875rem;
+  }
+</style>

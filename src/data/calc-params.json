@@ -10,6 +10,7 @@
   "years": {
     "2024": { "tax_free_limit": 10080, "dependent_limit": null, "default_tax_rate": 0.20 },
     "2025": { "tax_free_limit": 10800, "dependent_limit": 3600, "default_tax_rate": 0.20 },
-    "2026": { "tax_free_limit": 12000, "dependent_limit": 3600, "dependent_limit_flag": "to_confirm", "default_tax_rate": 0.20 }
+    "2026": { "tax_free_limit": 12000, "dependent_limit": 3600, "dependent_limit_flag": "to_confirm", "default_tax_rate": 0.20 },
+    "2027": { "tax_free_limit": 12000, "tax_free_limit_flag": "to_confirm", "dependent_limit": 3600, "dependent_limit_flag": "to_confirm", "default_tax_rate": 0.20 }
   }
 }

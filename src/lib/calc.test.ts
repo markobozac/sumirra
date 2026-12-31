@@ -149,6 +149,14 @@ describe('rules beyond the vectors', () => {
     expect(run({ mode: 'net', amount: 65.6, hours: 10, year: 2026 }).warnings).toEqual([]);
   });
 
+  it('2027: minimum 7.06 per hour, limit 12,000', () => {
+    expect(run({ mode: 'hourly', amount: 7.05, year: 2027 }).warnings).toEqual([
+      'below_min_hourly',
+    ]);
+    expect(run({ mode: 'hourly', amount: 7.06, year: 2027 }).warnings).toEqual([]);
+    expect(run({ mode: 'net', amount: 1000, year: 2027 }).totals?.roomTaxFree).toBe(1_100_000);
+  });
+
   it('reports the unknown dependent limit for 2024', () => {
     const result = run({ mode: 'net', amount: 5000, year: 2024 });
     expect(result.totals?.roomDependent).toBeNull();

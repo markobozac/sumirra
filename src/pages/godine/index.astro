@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import { centres, yearTotal, years } from '../../lib/data';
+import { formatNumber } from '../../lib/format';
+import { formatCents } from '../../lib/money';
+import { link } from '../../lib/paths';
+
+const rows = [...years].reverse().map((year) => ({
+  year,
+  contracts: yearTotal(year, 'contractsCount'),
+  fee12: yearTotal(year, 'fee12Eur'),
+  fee05: yearTotal(year, 'fee05Eur'),
+}));
+const cover = (n: number) => `${n} od ${centres.length} centara`;
+---
+
+<Base
+  title="Pregled po godinama"
+  description={`Posredovanja i naknade studentskih centara od ${years[0]}. do ${years.at(-1)}.`}
+>
+  <section>
+    <h1>Pregled po godinama</h1>
+    <p class="lede">Zbroj onoga što su centri objavili, uz broj centara koje zbroj obuhvaća.</p>
+    <p>
+      Godine nisu izravno usporedive kad ih pokriva različit broj centara. Promjene po centru su na
+      stranici svake godine.
+    </p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Zbroj po godinama">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Godina</th>
+            <th scope="col">Posredovanja</th>
+            <th scope="col">Naknada 12 %</th>
+            <th scope="col">Naknada 0,5 %</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map(({ year, contracts, fee12, fee05 }) => (
+              <tr>
+                <th scope="row">
+                  <a href={link(`/godine/${year}/`)}>{year}.</a>
+                </th>
+                <td>
+                  {formatNumber(contracts.value)}
+                  <span class="sub">{cover(contracts.centres)}</span>
+                </td>
+                {[fee12, fee05].map((fee) => (
+                  <td>
+                    {fee.centres === 0 ? (
+                      <span class="missing">nema podatka</span>
+                    ) : (
+                      <>
+                        {formatCents(fee.value)}
+                        {fee.flagged && <span class="flag">nesigurna osnovica</span>}
+                        <span class="sub">{cover(fee.centres)}</span>
+                      </>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">
+      <span class="flag">nesigurna osnovica</span> Neki centri navode jedan iznos naknade bez oznake je
+      li riječ o 12 % ili 0,5 %.
+    </p>
+    <SourceNote
+      sources={[{ href: link('/podaci/#dokumenti'), label: 'izvješća studentskih centara' }]}
+      note="zbrojila Sumirra"
+    />
+  </section>
+</Base>

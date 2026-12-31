@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import FlagLegend from '../../components/FlagLegend.astro';
+import YearTable from '../../components/YearTable.astro';
+import { centres, documents, indicatorYears, lastYear, lists, summaries } from '../../lib/data';
+import { formatYears } from '../../lib/format';
+import { link } from '../../lib/paths';
+
+const rows = centres.map((centre) => {
+  const years = (type: string) =>
+    documents.filter((d) => d.centreId === centre.id && d.reportType === type).map((d) => d.year);
+  return {
+    centre,
+    cells: [
+      years('art5'),
+      lists.filter((l) => l.centreId === centre.id).map((l) => l.year),
+      years('art14'),
+      indicatorYears(centre.id),
+    ],
+  };
+});
+const used = summaries.filter((s) => s.year === lastYear).map((s) => s.quality);
+---
+
+<Base
+  title="Studentski centri"
+  description="Usporedba studentskih centara: posredovanja, naknade i što koji centar objavljuje."
+>
+  <section>
+    <h1>Studentski centri</h1>
+    <p class="lede">Šest centara, njihove brojke za {lastYear}. i dokumenti koje imamo.</p>
+  </section>
+  <section>
+    <h2>Usporedba za {lastYear}.</h2>
+    <YearTable year={lastYear} />
+    <FlagLegend used={[...used, 'calculated']} />
+    <p><a href={link('/godine/')}>Ostale godine</a></p>
+  </section>
+  <section>
+    <h2>Što imamo za koji centar</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Pokrivenost po centrima">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Centar</th>
+            <th scope="col">Ugovori i naknada</th>
+            <th scope="col">Popis naručitelja</th>
+            <th scope="col">Trošenje naknade</th>
+            <th scope="col">Studenti i zarada</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map(({ centre, cells }) => (
+              <tr>
+                <th scope="row">
+                  <a href={link(`/centri/${centre.slug}/`)}>{centre.name}</a>
+                </th>
+                {cells.map((years) => (
+                  <td>{years.length ? formatYears(years) : <span class="missing">nema</span>}</td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">
+      „Nema” znači da dokument nije u našoj zbirci. Zagreb o trošenju naknade izvještava u istom
+      upitniku kao i o zaradi. <a href={link('/podaci/#dokumenti')}>Popis dokumenata</a>
+    </p>
+  </section>
+</Base>

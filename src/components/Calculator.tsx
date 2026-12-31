@@ -79,6 +79,7 @@ function Results({ result, year }: { result: CalcResult; year: string }) {
     { name: 'Doprinosi', cents: totals.pension + totals.health, color: 'var(--chart-3)' },
   ];
   const flag = DEFAULT_PARAMS.years[year]?.dependent_limit_flag;
+  const taxFlag = DEFAULT_PARAMS.years[year]?.tax_free_limit_flag;
 
   return (
     <>
@@ -132,7 +133,13 @@ function Results({ result, year }: { result: CalcResult; year: string }) {
           <Row label="Iznos na ugovoru" cents={totals.net} />
           <Row label="Porez na dohodak" cents={totals.tax} />
           <Row label="Isplata" cents={totals.paidOut} strong />
-          <Row label="Preostalo do neoporezivog praga" cents={totals.roomTaxFree} />
+          <div class="row">
+            <dt>
+              Preostalo do neoporezivog praga
+              {taxFlag && <span class="note">prag za {year}. još treba potvrditi</span>}
+            </dt>
+            <dd>{formatCents(totals.roomTaxFree)}</dd>
+          </div>
           <div class="row">
             <dt>
               Preostalo do praga za uzdržavanog člana

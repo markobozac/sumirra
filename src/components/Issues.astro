@@ -1,0 +1,23 @@
+---
+/** Figures that look wrong in the source itself. They are shown as published. */
+import type { Issue } from '../lib/data';
+interface Props {
+  issues: Issue[];
+  /** Start each line with the year. */
+  withYear?: boolean;
+}
+const { issues, withYear } = Astro.props;
+---
+
+{
+  issues.length > 0 && (
+    <ul class="issues">
+      {issues.map((issue) => (
+        <li>
+          {withYear && <strong>{issue.year}.</strong>}
+          {[' ' + issue.text, issue.note].filter(Boolean).join(' ')}
+        </li>
+      ))}
+    </ul>
+  )
+}

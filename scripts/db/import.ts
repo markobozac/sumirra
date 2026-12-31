@@ -287,6 +287,13 @@ export function importParameters(db: Db, batchId: number) {
     .returning({ id: s.sourceDocument.id })
     .get();
 
+  const wageSourceId = (url: string) =>
+    db
+      .insert(s.sourceDocument)
+      .values({ reportType: 'web_page', publisherUrl: url, format: 'html' })
+      .returning({ id: s.sourceDocument.id })
+      .get().id;
+
   insertAll(
     db,
     s.minHourlyWage,
@@ -303,7 +310,7 @@ export function importParameters(db: Db, batchId: number) {
         flag: r.flag ?? null,
         quality: 'manual' as const,
         method: 'manual' as const,
-        sourceDocumentId: source.id,
+        sourceDocumentId: r.source ? wageSourceId(r.source) : source.id,
         importBatchId: batchId,
       };
     }),

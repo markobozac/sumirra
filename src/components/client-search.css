@@ -1,0 +1,74 @@
+.client-search,
+.client-search form {
+  display: grid;
+  gap: var(--s3);
+}
+.client-search form {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+}
+.client-search .wide {
+  grid-column: 1 / -1;
+}
+.client-search .field {
+  display: grid;
+  gap: var(--s1);
+  align-content: start;
+}
+.client-search label {
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+.client-search input,
+.client-search select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--s2) 0.75rem;
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.client-search .results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.client-search .results li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s1) 0.625rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.client-search .results a {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.client-search .place,
+.client-search .chips {
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}
+.client-search .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+  width: 100%;
+}
+.client-search button {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: var(--s2) var(--s4);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.client-search button:hover {
+  background: var(--accent-wash);
+}

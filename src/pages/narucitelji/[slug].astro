@@ -1,0 +1,185 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import {
+  centreName,
+  clients,
+  documentOf,
+  listOf,
+  listYears,
+  type Client,
+  type Appearance,
+} from '../../lib/data';
+import { counted, formatYears, LEGAL_FORM_LABELS } from '../../lib/format';
+import { link } from '../../lib/paths';
+import { centreById } from '../../lib/data';
+
+export const getStaticPaths = (() =>
+  clients.map((client) => ({
+    params: { slug: client.slug },
+    props: { client },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  client: Client;
+}
+const { client } = Astro.props;
+const listCount = counted(client.lists.length, ['popisu', 'popisa', 'popisa']);
+const place = [client.postcode, client.place].filter(Boolean).join(' ');
+const manyNames = client.otherNames.length > 5;
+const hasRank = client.bestRank !== null;
+const hasOcr = client.rows.some((r) => r.quality === 'ocr');
+
+const sourceHref = (row: Appearance) => link(`/podaci/#${documentOf(row.sourceDocumentId).anchor}`);
+const matrix = client.centres.map((centreId) => ({
+  centreId,
+  cells: listYears.map((year) => {
+    const rows = client.rows.filter((r) => r.centreId === centreId && r.year === year);
+    const [row] = rows;
+    if (!row) return { state: listOf(centreId, year) ? 'nije na popisu' : 'nema popisa' };
+    // Rows are in list order, so the first one holds the best place.
+    const text =
+      row.listOrder === 'importance' && row.listPosition ? `${row.listPosition}. mjesto` : 'da';
+    return { text, row };
+  }),
+}));
+---
+
+<Base
+  title={client.name}
+  description={`${client.name}: na ${listCount} naručitelja studentskih poslova, ${formatYears(client.years)} ${client.centres.map(centreName).join(', ')}.`}
+  path={`/narucitelji/${client.slug}.html`}
+>
+  <section>
+    <p><a href={link('/narucitelji/')}>Svi naručitelji</a></p>
+    <h1>{client.name}</h1>
+    <dl class="facts">
+      <div>
+        <dt>Pravni oblik</dt>
+        <dd>{LEGAL_FORM_LABELS[client.legalForm]}</dd>
+      </div>
+      {
+        place && (
+          <div>
+            <dt>Mjesto</dt>
+            <dd>{place}</dd>
+          </div>
+        )
+      }
+      <div>
+        <dt>Studentski centri</dt>
+        <dd>{client.centres.map(centreName).join(', ')}</dd>
+      </div>
+      <div>
+        <dt>Godine na popisima</dt>
+        <dd>{formatYears(client.years)}</dd>
+      </div>
+    </dl>
+    {
+      client.otherNames.length > 0 && !manyNames && (
+        <p>
+          <strong>Navodi se i kao:</strong> {client.otherNames.join('; ')}
+        </p>
+      )
+    }
+    {
+      manyNames && (
+        <details>
+          <summary>Navodi se i pod {client.otherNames.length} drugih naziva</summary>
+          <ul>
+            {client.otherNames.map((name) => (
+              <li>{name}</li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
+  </section>
+
+  <section>
+    <h2>Na popisima po godinama</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Popisi po centru i godini">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Centar</th>
+            {listYears.map((year) => <th scope="col">{year}.</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            matrix.map(({ centreId, cells }) => (
+              <tr>
+                <th scope="row">
+                  <a href={link(`/centri/${centreById.get(centreId)?.slug}/`)}>
+                    {centreName(centreId)}
+                  </a>
+                </th>
+                {cells.map((cell) => (
+                  <td>
+                    {cell.row ? (
+                      <>
+                        <a class="fig" href={sourceHref(cell.row)}>
+                          {cell.text}
+                        </a>
+                        {cell.row.quality === 'ocr' && <span class="flag">OCR</span>}
+                      </>
+                    ) : (
+                      <span class="missing">{cell.state}</span>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">
+      {
+        hasRank &&
+          'Mjesto je redni broj na popisu koji je centar poredao po važnosti. Centri ne navode mjerilo tog poretka. '
+      }
+      Popis ne govori koliko je poslova ili ugovora naručitelj imao. „Nema popisa” znači da popis nije
+      u našoj zbirci.
+      {hasOcr && ' OCR: popis je strojno pročitan iz skena, pa su moguće pogreške.'}
+    </p>
+  </section>
+
+  <section>
+    <h2>Izvorni zapisi</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Izvorni zapisi">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Naziv u izvoru</th>
+            <th scope="col">Centar</th>
+            <th scope="col">Godina</th>
+            <th scope="col">Redni broj</th>
+            <th scope="col">Izvor</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            client.rows.map((row) => (
+              <tr>
+                <td class="text">{row.rawName}</td>
+                <td>{centreName(row.centreId)}</td>
+                <td>{row.year}.</td>
+                <td>{row.listPosition === null ? '–' : `${row.listPosition}.`}</td>
+                <td>
+                  <a href={sourceHref(row)}>{row.page ? `popis, str. ${row.page}` : 'popis'}</a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">
+      Zapisi istog naziva spojeni su automatski. Ako je nešto pogrešno ili se protiviš objavi, <a
+        href={link('/o-projektu/#kontakt')}>javi nam</a
+      >.
+    </p>
+  </section>
+</Base>

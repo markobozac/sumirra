@@ -1,0 +1,151 @@
+---
+/** One row per centre for a year (F3), with totals that say how many centres they cover. */
+import type { Currency } from '../db/schema';
+import {
+  centres,
+  change,
+  feePerContract,
+  summaryOf,
+  yearTotal,
+  years,
+  type Summary,
+  type SummaryField,
+} from '../lib/data';
+import { formatNumber } from '../lib/format';
+import { formatCents, formatPercent } from '../lib/money';
+import { link } from '../lib/paths';
+import Fig from './Fig.astro';
+import Flag from './Flag.astro';
+
+interface Props {
+  year: number;
+}
+const { year } = Astro.props;
+const fields = [
+  { key: 'clientsCount', label: 'Aktivni naručitelji' },
+  { key: 'contractsCount', label: 'Posredovanja' },
+  { key: 'fee12Eur', label: 'Naknada 12 %', original: 'fee12Original' },
+  { key: 'fee05Eur', label: 'Naknada 0,5 %', original: 'fee05Original' },
+] as const satisfies Array<{
+  key: SummaryField;
+  label: string;
+  original?: 'fee12Original' | 'fee05Original';
+}>;
+const show = (key: SummaryField, value: number) =>
+  key.startsWith('fee') ? formatCents(value) : formatNumber(value);
+const inHrk = (row: Summary, key: (typeof fields)[number]) => {
+  const amount = 'original' in key ? row[key.original] : null;
+  return row.currency === ('HRK' satisfies Currency) && amount !== null
+    ? formatCents(amount, 'HRK')
+    : null;
+};
+const rows = centres.map((centre) => ({
+  centre,
+  row: summaryOf(centre.id, year),
+  before: summaryOf(centre.id, year - 1),
+}));
+const reported = rows.filter((r) => r.row).length;
+const hasPrevious = years.includes(year - 1);
+---
+
+<div class="table-scroll" tabindex="0" role="region" aria-label={`Centri u ${year}.`}>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Studentski centar</th>
+        {fields.map((f) => <th scope="col">{f.label}</th>)}
+        <th scope="col">Naknada 12 % po posredovanju</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map(({ centre, row, before }) => (
+          <tr>
+            <th scope="row">
+              <a href={link(`/centri/${centre.slug}/`)}>{centre.name}</a>
+            </th>
+            {row ? (
+              <>
+                {fields.map((field) => {
+                  const value = row[field.key];
+                  const delta = change(value, before?.[field.key]);
+                  const hrk = inHrk(row, field);
+                  return (
+                    <td>
+                      {value === null ? (
+                        <span class="missing">izvješće ne navodi</span>
+                      ) : (
+                        <>
+                          <Fig
+                            text={show(field.key, value)}
+                            source={row}
+                            plain={!field.key.startsWith('fee')}
+                          />
+                          {hrk && <span class="sub">{hrk}</span>}
+                          {delta !== null && (
+                            <span class="sub">{formatPercent(delta, 1, true)}</span>
+                          )}
+                        </>
+                      )}
+                    </td>
+                  );
+                })}
+                <td>
+                  {feePerContract(row) === null ? (
+                    <span class="missing">nije izračunljivo</span>
+                  ) : (
+                    <>
+                      {formatCents(feePerContract(row) ?? 0)}
+                      <Flag quality={row.quality === 'direct' ? 'calculated' : row.quality} />
+                    </>
+                  )}
+                </td>
+              </>
+            ) : (
+              <td colspan={fields.length + 1}>
+                <span class="missing">nema izvješća u zbirci</span>
+              </td>
+            )}
+          </tr>
+        ))
+      }
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row">Zbroj prikazanih</th>
+        {
+          fields.map((field) => {
+            const total = yearTotal(year, field.key);
+            return (
+              <td>
+                {total.centres === 0 ? (
+                  <span class="missing">nema podatka</span>
+                ) : (
+                  show(field.key, total.value)
+                )}
+                <span class="sub">
+                  {total.centres} od {centres.length} centara
+                </span>
+                {total.flagged && (
+                  <span
+                    class="flag"
+                    title="Zbroj sadrži iznose s pretpostavljenom ili nejasnom osnovicom."
+                  >
+                    nesigurna osnovica
+                  </span>
+                )}
+              </td>
+            );
+          })
+        }
+        <td></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+<p class="hint">
+  Izvješće za {year}. imamo za {reported} od {centres.length} centara. Zbroj obuhvaća samo prikazane iznose
+  i nije ukupan broj za Hrvatsku.
+  {hasPrevious && `Postotak je promjena u odnosu na ${year - 1}.`}
+  {year <= 2022 && ' Izvorni iznosi su u kunama, preračunati po tečaju 7,5345.'}
+</p>

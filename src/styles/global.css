@@ -119,3 +119,109 @@ thead th {
   color: var(--warn-ink);
   font-size: var(--text-s);
 }
+
+/* --- Data pages ------------------------------------------------------------------------------ */
+/* A figure links to its source. */
+.fig {
+  color: inherit;
+  text-decoration: underline dotted var(--line-control) 1px;
+}
+.fig:hover {
+  color: var(--accent);
+  text-decoration-style: solid;
+}
+.flag {
+  display: inline-block;
+  padding: 0 0.375rem;
+  border-radius: 0.25rem;
+  background: var(--warn-wash);
+  color: var(--warn-ink);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.sub {
+  display: block;
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}
+.missing {
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}
+td {
+  white-space: nowrap;
+}
+td.text,
+th.text {
+  text-align: left;
+  white-space: normal;
+}
+tfoot th,
+tfoot td {
+  border-top: 2px solid var(--ink);
+  font-weight: 700;
+}
+.hint {
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}
+.issues {
+  margin: 0;
+  padding: var(--s3) var(--s3) var(--s3) calc(var(--s3) + 1.25rem);
+  border-left: 4px solid var(--warn-line);
+  background: var(--warn-wash);
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.toc a {
+  display: inline-block;
+  padding-block: var(--s1);
+}
+details > summary {
+  cursor: pointer;
+  padding-block: var(--s2);
+  color: var(--accent);
+  font-weight: 600;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--s3) var(--s4);
+  margin: 0;
+}
+.facts div {
+  padding-top: var(--s2);
+  border-top: 2px solid var(--accent);
+}
+.facts dt {
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}
+.facts dd {
+  margin: 0;
+  font-size: var(--text-l);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+:target {
+  scroll-margin-top: var(--s3);
+  background: var(--accent-wash);
+}
+@media print {
+  header nav,
+  footer,
+  .skip {
+    display: none;
+  }
+}

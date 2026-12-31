@@ -7,5 +7,7 @@ export default defineConfig({
   base: '/studentski-rad',
   output: 'static',
   trailingSlash: 'ignore',
+  // Pages follow the source layout: about 33,000 clients are one file each, without a folder each.
+  build: { format: 'preserve' },
   integrations: [preact()],
 });

@@ -1,0 +1,124 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import FlagLegend from '../../../components/FlagLegend.astro';
+import IndicatorTable from '../../../components/IndicatorTable.astro';
+import Issues from '../../../components/Issues.astro';
+import YearTable from '../../../components/YearTable.astro';
+import {
+  centreName,
+  indicatorYears,
+  issues,
+  netPerStudent,
+  summaries,
+  years,
+} from '../../../lib/data';
+import { formatCents } from '../../../lib/money';
+import { link } from '../../../lib/paths';
+
+export const getStaticPaths = (() =>
+  years.map((year) => ({
+    params: { year: String(year) },
+    props: { year },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  year: number;
+}
+const { year } = Astro.props;
+const hasEarnings = indicatorYears('ZG').includes(year);
+const perStudent = netPerStudent('ZG', year);
+const yearIssues = issues.filter((i) => i.year === year);
+const used = summaries.filter((s) => s.year === year).map((s) => s.quality);
+---
+
+<Base
+  title={`Studentski rad u ${year}.`}
+  description={`Posredovanja, naknade i zarada studenata po studentskim centrima u ${year}.`}
+>
+  <section>
+    <h1>Studentski rad u {year}.</h1>
+    <nav aria-label="Godine">
+      <ul class="toc">
+        {
+          years.map((y) => (
+            <li>
+              <a href={link(`/godine/${y}/`)} aria-current={y === year ? 'page' : undefined}>
+                {y}.
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </section>
+  <section>
+    <h2>Posredovanja i naknade</h2>
+    <YearTable year={year} />
+    <FlagLegend used={[...used, 'calculated']} />
+  </section>
+  <section>
+    <h2>Studenti, sati i zarada</h2>
+    <p>
+      {
+        hasEarnings
+          ? 'U objavljenim izvješćima ove podatke navodi samo Zagreb. Za ostale centre zarada i broj studenata nisu objavljeni, pa se ukupna brojka za Hrvatsku ne može izračunati.'
+          : `Za ${year}. nijedno izvješće u našoj zbirci ne navodi broj isplaćenih studenata, sate ni zaradu.`
+      }
+    </p>
+    {
+      hasEarnings && (
+        <>
+          <IndicatorTable
+            centreId="ZG"
+            label={`Zagreb, ${year}. i godina prije`}
+            years={indicatorYears('ZG').filter((y) => y === year || y === year - 1)}
+            codes={[
+              '3.5',
+              '3.6_red',
+              '3.6_izv',
+              '3.6_dr',
+              'spol_stud_Z',
+              'spol_stud_M',
+              '3.8',
+              '3.7',
+              '4.2',
+            ]}
+            withChange
+          />
+          {perStudent !== null && (
+            <p>
+              Prosječno po isplaćenom studentu: <strong>{formatCents(perStudent)}</strong> neto u
+              godini <span class="flag">izračunato</span>
+              <span class="sub">
+                Isplaćeni neto iznos podijeljen s brojem studenata. Zarada preko drugih centara nije
+                vidljiva.
+              </span>
+            </p>
+          )}
+        </>
+      )
+    }
+  </section>
+  {
+    yearIssues.length > 0 && (
+      <section>
+        <h2>Napomene uz podatke</h2>
+        {[...new Set(yearIssues.map((i) => i.centreId))].map((id) => (
+          <>
+            <h3>{centreName(id)}</h3>
+            <Issues issues={yearIssues.filter((i) => i.centreId === id)} />
+          </>
+        ))}
+        <p class="hint">Sporne vrijednosti prikazujemo kako su objavljene i ne ispravljamo ih.</p>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  [aria-current] {
+    font-weight: 700;
+    color: var(--ink);
+  }
+</style>

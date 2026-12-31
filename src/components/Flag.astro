@@ -1,0 +1,17 @@
+---
+/** Marker for a figure that was not read directly from its source. */
+import type { Quality } from '../db/schema';
+import { QUALITY_LABELS } from '../lib/format';
+interface Props {
+  quality: Quality;
+}
+const label = QUALITY_LABELS[Astro.props.quality];
+---
+
+{
+  label && (
+    <span class="flag" title={label.long}>
+      {label.short}
+    </span>
+  )
+}

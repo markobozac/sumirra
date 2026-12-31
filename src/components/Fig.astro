@@ -1,0 +1,28 @@
+---
+/** One figure, linked to the document and page it was read from. */
+import type { Quality } from '../db/schema';
+import { documentOf, DOCUMENT_TYPES } from '../lib/data';
+import { QUALITY_LABELS } from '../lib/format';
+import { link } from '../lib/paths';
+import Flag from './Flag.astro';
+
+interface Props {
+  text: string;
+  source: { sourceDocumentId: number; page: number | null; quality: Quality };
+  /** Leave out the marker, for example where the flag is about another column. */
+  plain?: boolean;
+}
+const { text, source, plain } = Astro.props;
+const document = documentOf(source.sourceDocumentId);
+const title = [
+  `Izvor: ${DOCUMENT_TYPES[document.reportType].label} za ${document.year}.`,
+  source.page && `str. ${source.page}`,
+  !plain && QUALITY_LABELS[source.quality]?.long,
+]
+  .filter(Boolean)
+  .join(', ');
+---
+
+<a class="fig" href={link(`/podaci/#${document.anchor}`)} title={title}>{text}</a>{
+  !plain && <Flag quality={source.quality} />
+}

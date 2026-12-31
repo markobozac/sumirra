@@ -1,0 +1,213 @@
+---
+import Base from '../../layouts/Base.astro';
+import Issues from '../../components/Issues.astro';
+import {
+  centreName,
+  centres,
+  files,
+  indicatorYears,
+  issues,
+  lists,
+  summaries,
+  years,
+} from '../../lib/data';
+import { formatPercent } from '../../lib/money';
+import { formatYears } from '../../lib/format';
+import { link } from '../../lib/paths';
+
+const VERSION = { number: 1, date: '31. 12. 2026.', reason: 'prva objava' };
+const formats = [
+  ['text_pdf', 'PDF s tekstom'],
+  ['scan', 'sken'],
+  ['xlsx', 'Excel tablica'],
+] as const;
+const shares = formats.map(([format, label]) => {
+  const count = files.filter(([d]) => d?.format === format).length;
+  return { label, count, share: count / files.length };
+});
+const published = centres.map((centre) => {
+  const own = summaries.filter((s) => s.centreId === centre.id);
+  const span = (test: (s: (typeof own)[number]) => boolean) => own.filter(test).map((s) => s.year);
+  return {
+    centre,
+    cells: [
+      span((s) => s.contractsCount !== null),
+      span((s) => s.clientsCount !== null),
+      span((s) => s.fee12Eur !== null || s.fee05Eur !== null),
+      lists.filter((l) => l.centreId === centre.id).map((l) => l.year),
+      indicatorYears(centre.id),
+    ],
+  };
+});
+const unclear = summaries
+  .filter((s) => s.quality !== 'direct')
+  .sort((a, b) => a.centreId.localeCompare(b.centreId) || a.year - b.year);
+const unclearByCentre = [...Map.groupBy(unclear, (s) => s.centreId)];
+const missing = centres.flatMap((centre) => {
+  const have = new Set(summaries.filter((s) => s.centreId === centre.id).map((s) => s.year));
+  const gaps = years.filter((y) => y > 2018 && !have.has(y));
+  return gaps.length ? [`${centre.name} ${formatYears(gaps)}`] : [];
+});
+const ordered = (order: string) => [
+  ...new Set(lists.filter((l) => l.order === order).map((l) => centreName(l.centreId))),
+];
+const issueCentres = [...new Set(issues.map((i) => i.centreId))];
+---
+
+<Base
+  title="Zašto ne znamo koliko studenti zarađuju"
+  description="Što studentski centri objavljuju, što nedostaje i zašto se ukupna zarada studenata u Hrvatskoj ne može izračunati."
+>
+  <section>
+    <h1>Zašto ne znamo koliko studenti zarađuju</h1>
+    <p class="lede">
+      Iz objavljenih izvješća studentskih centara ne može se izračunati koliko studenti u Hrvatskoj
+      ukupno zarađuju. Ovdje je popis razloga, s dokazima.
+    </p>
+  </section>
+
+  <section>
+    <h2>Što se objavljuje, a što ne</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Objavljeni podaci po centru">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Centar</th>
+            <th scope="col">Posredovanja</th>
+            <th scope="col">Broj naručitelja</th>
+            <th scope="col">Naknada</th>
+            <th scope="col">Popis naručitelja</th>
+            <th scope="col">Zarada studenata</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            published.map(({ centre, cells }) => (
+              <tr>
+                <th scope="row">
+                  <a href={link(`/centri/${centre.slug}/#pokrivenost`)}>{centre.name}</a>
+                </th>
+                {cells.map((list) => (
+                  <td>
+                    {list.length ? formatYears(list) : <span class="missing">nema podatka</span>}
+                  </td>
+                ))}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">
+      Prema dokumentima u našoj zbirci. <a href={link('/podaci/#dokumenti')}>Popis dokumenata</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>Zaradu u izvješćima navodi samo Zagreb</h2>
+    <p>
+      Broj isplaćenih studenata, sate, satnicu i podjelu po spolu nalazimo samo u upitnicima
+      Studentskog centra u Zagrebu ({formatYears(indicatorYears('ZG'))}). Izvješća ostalih centara
+      navode broj posredovanja i naknadu, ali ne i koliko je isplaćeno studentima.
+    </p>
+    <p><a href={link('/centri/zagreb/#studenti')}>Podaci o zaradi za Zagreb</a></p>
+  </section>
+
+  <section>
+    <h2>Učenici i studenti u poreznim podacima</h2>
+    <p><span class="flag">čeka potvrdu</span></p>
+    <p>
+      Prema našim saznanjima Porezna uprava u evidenciji primitaka ne razlikuje učenike od
+      studenata. Ako je tako, ni iz poreznih podataka ne može se izračunati zarada po studentu. Ova
+      tvrdnja nije potvrđena službenim dokumentom i ostaje označena dok ga ne dobijemo.
+    </p>
+  </section>
+
+  <section>
+    <h2>Naknade se ne mogu uvijek usporediti</h2>
+    <p>
+      Centar prima dvije naknade: 12 % i 0,5 %. Neka izvješća navode samo jedan iznos i ne kažu o
+      kojoj je naknadi riječ. Te iznose označavamo:
+    </p>
+    <ul>
+      {
+        unclearByCentre.map(([id, rows]) => (
+          <li>
+            <a href={link(`/centri/${centres.find((c) => c.id === id)?.slug}/#pregled`)}>
+              {centreName(id)}
+            </a>{' '}
+            {formatYears(rows.map((r) => r.year))}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2>Popisi naručitelja ne govore tko koliko zapošljava</h2>
+    <p>
+      Popisi sadrže nazive, ali ne i broj poslova, ugovora ili iznose. Poredak se razlikuje:
+      abecedni popis imaju {ordered('alphabetical').join(', ')}, a popis po važnosti {
+        ordered('importance').join(', ')
+      }. Rijeka je 2023. prešla s abecednog na poredak po važnosti.
+    </p>
+    <p>
+      Popisi ne navode OIB. Zato se ista tvrtka pojavljuje pod više naziva i ne može se pouzdano
+      povezati s drugim registrima.
+    </p>
+  </section>
+
+  <section>
+    <h2>Oblik i dostupnost izvješća</h2>
+    <p>U zbirci je {files.length} dokumenata:</p>
+    <ul>
+      {
+        shares.map(({ label, count, share }) => (
+          <li>
+            {label}: {count} ({formatPercent(share, 0)})
+          </li>
+        ))
+      }
+    </ul>
+    <p>
+      Skenovi se moraju strojno čitati, pa nastaju pogreške u nazivima. Godišnje izvješće nam od
+      2019. nedostaje za: {missing.join('; ')}
+    </p>
+  </section>
+
+  <section>
+    <h2>Brojke koje odudaraju</h2>
+    <p>
+      Automatske provjere našle su vrijednosti koje se ne slažu sa svojim dijelovima ili naglo
+      odskaču. Prikazujemo ih kako su objavljene. Odstupanje ne mora značiti pogrešku.
+    </p>
+    {
+      issueCentres.map((id) => (
+        <>
+          <h3>{centreName(id)}</h3>
+          <Issues
+            issues={issues.filter((i) => i.centreId === id).sort((a, b) => a.year - b.year)}
+            withYear
+          />
+        </>
+      ))
+    }
+  </section>
+
+  <section>
+    <h2>Što tražimo</h2>
+    <p>Da svi studentski centri svake godine objave:</p>
+    <ul>
+      <li>broj poslova, ugovora i isplaćeni iznos po naručitelju, uz OIB pravne osobe</li>
+      <li>broj isplaćenih studenata, sate i prosječnu satnicu</li>
+      <li>podjelu po spolu i statusu studenta</li>
+      <li>naknadu od 12 % i 0,5 % kao dva odvojena iznosa</li>
+      <li>podatke u strojno čitljivom obliku, na primjer CSV ili Excel</li>
+    </ul>
+  </section>
+
+  <p class="hint">
+    Verzija {VERSION.number}, {VERSION.date} ({VERSION.reason}). Ispravke primamo putem stranice
+    <a href={link('/o-projektu/#kontakt')}>O projektu</a>.
+  </p>
+</Base>

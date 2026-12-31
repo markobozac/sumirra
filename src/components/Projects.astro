@@ -1,0 +1,89 @@
+---
+/** Projects funded from the 0.5 % fee, by year (F5). */
+import { projects } from '../lib/data';
+import { counted } from '../lib/format';
+import { formatCents } from '../lib/money';
+import Fig from './Fig.astro';
+interface Props {
+  centreId: string;
+}
+const { centreId } = Astro.props;
+const groups = [
+  ...Map.groupBy(
+    projects.filter((p) => p.centreId === centreId),
+    (p) => p.year,
+  ),
+]
+  .sort(([a], [b]) => b - a)
+  .map(([year, rows]) => ({
+    year,
+    rows,
+    approved: rows.reduce((sum, p) => sum + (p.approvedEur ?? 0), 0),
+    paid: rows.reduce((sum, p) => sum + (p.paidEur ?? 0), 0),
+    hasPaid: rows.some((p) => p.paidEur !== null),
+    hasHolder: rows.some((p) => p.holder),
+    hasType: rows.some((p) => p.type),
+  }));
+---
+
+<p class="hint">
+  Projekti su strojno preuzeti iz tablica u izvješćima i nisu pojedinačno provjereni. Zbrojeve je
+  izračunala Sumirra.
+</p>
+{
+  groups.map((g) => (
+    <details>
+      <summary>
+        {g.year}.: {counted(g.rows.length, ['projekt', 'projekta', 'projekata'])}, odobreno{' '}
+        {formatCents(g.approved)}
+        {g.hasPaid && `, isplaćeno ${formatCents(g.paid)}`}
+      </summary>
+      <div class="table-scroll" tabindex="0" role="region" aria-label={`Projekti za ${g.year}.`}>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Projekt</th>
+              {g.hasHolder && (
+                <th scope="col" class="text">
+                  Nositelj
+                </th>
+              )}
+              {g.hasType && (
+                <th scope="col" class="text">
+                  Vrsta
+                </th>
+              )}
+              <th scope="col">Odobreno</th>
+              {g.hasPaid && <th scope="col">Isplaćeno</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {g.rows.map((p) => (
+              <tr>
+                <td class="text">{p.title}</td>
+                {g.hasHolder && <td class="text">{p.holder ?? '–'}</td>}
+                {g.hasType && <td class="text">{p.type ?? '–'}</td>}
+                <td>
+                  {p.approvedEur === null ? (
+                    '–'
+                  ) : (
+                    <Fig text={formatCents(p.approvedEur)} source={p} plain />
+                  )}
+                </td>
+                {g.hasPaid && (
+                  <td>
+                    {p.paidEur === null ? (
+                      '–'
+                    ) : (
+                      <Fig text={formatCents(p.paidEur)} source={p} plain />
+                    )}
+                  </td>
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  ))
+}

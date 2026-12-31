@@ -11,6 +11,7 @@
     { "year": 2023, "monthly_eur": 700.00, "hourly_eur": 4.37 },
     { "year": 2024, "monthly_eur": 840.00, "hourly_eur": 5.25 },
     { "year": 2025, "monthly_eur": 970.00, "hourly_eur": 6.06 },
-    { "year": 2026, "monthly_eur": 1050.00, "hourly_eur": 6.56 }
+    { "year": 2026, "monthly_eur": 1050.00, "hourly_eur": 6.56 },
+    { "year": 2027, "monthly_eur": 1130.00, "hourly_eur": 7.06, "source": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_10_124_1481.html", "source_label": "Uredba o visini minimalne plaće za 2027. (NN 124/2026)" }
   ]
 }

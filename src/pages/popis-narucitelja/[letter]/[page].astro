@@ -1,0 +1,87 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import { clientPath, letterPages, letters } from '../../../lib/client-index';
+import { link } from '../../../lib/paths';
+
+export const getStaticPaths = (() =>
+  letterPages.map((entry) => ({
+    params: { letter: entry.letter, page: String(entry.page) },
+    props: { entry },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  entry: (typeof letterPages)[number];
+}
+const { entry } = Astro.props;
+const pages = letterPages.filter((p) => p.letter === entry.letter);
+const suffix = entry.pages > 1 ? `, ${entry.page}. dio od ${entry.pages}` : '';
+---
+
+<Base
+  title={`Naručitelji na ${entry.label}${suffix}`}
+  description={`Abecedni popis naručitelja studentskih poslova: ${entry.label}${suffix}.`}
+  path={entry.path}
+>
+  <section>
+    <p><a href={link('/narucitelji/')}>Pretraga naručitelja</a></p>
+    <h1>Naručitelji na {entry.label}{suffix}</h1>
+    <nav aria-label="Slova">
+      <ul class="toc">
+        {
+          letters.map((l) => (
+            <li>
+              <a href={link(l.path)} aria-current={l.letter === entry.letter ? 'true' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </section>
+  <ul class="names">
+    {
+      entry.clients.map((client) => (
+        <li>
+          <a href={clientPath(client.slug)}>{client.name}</a>
+          {client.place && <span class="hint">{client.place}</span>}
+        </li>
+      ))
+    }
+  </ul>
+  {
+    entry.pages > 1 && (
+      <nav aria-label="Dijelovi popisa">
+        <ul class="toc">
+          {pages.map((p) => (
+            <li>
+              <a href={link(p.path)} aria-current={p.page === entry.page ? 'page' : undefined}>
+                {p.page}. dio
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+</Base>
+
+<style>
+  .names {
+    columns: 20rem;
+    column-gap: var(--s4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .names li {
+    break-inside: avoid;
+    padding-block: var(--s1);
+    overflow-wrap: anywhere;
+  }
+  [aria-current] {
+    font-weight: 700;
+    color: var(--ink);
+  }
+</style>

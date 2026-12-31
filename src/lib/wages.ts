@@ -15,6 +15,14 @@ export interface WageRow {
 
 export const wageSource = data.source;
 
+/** The page for most years, plus the decree for a year that page does not cover yet. */
+export const wageSources = [
+  { href: data.source, label: 'Minimalna studentska satnica, markobozac.com' },
+  ...data.years.flatMap((row) =>
+    row.source ? [{ href: row.source, label: row.source_label }] : [],
+  ),
+];
+
 export const wageRows: WageRow[] = data.years.map((row, index) => {
   const previous = data.years[index - 1];
   return {

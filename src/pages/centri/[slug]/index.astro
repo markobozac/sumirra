@@ -1,0 +1,426 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import Coverage from '../../../components/Coverage.astro';
+import Fig from '../../../components/Fig.astro';
+import Flag from '../../../components/Flag.astro';
+import FlagLegend from '../../../components/FlagLegend.astro';
+import IndicatorTable from '../../../components/IndicatorTable.astro';
+import Investments from '../../../components/Investments.astro';
+import Issues from '../../../components/Issues.astro';
+import LineChart from '../../../components/LineChart.astro';
+import Projects from '../../../components/Projects.astro';
+import {
+  centres,
+  change,
+  feePerContract,
+  indicatorYears,
+  investments,
+  issues,
+  listOf,
+  netPerStudent,
+  otherFacts,
+  projects,
+  summaries,
+  summaryOf,
+  topClientsOf,
+  valueOf,
+  type Centre,
+} from '../../../lib/data';
+import { clientPath } from '../../../lib/client-index';
+import { formatNumber, formatYears } from '../../../lib/format';
+import { formatCents, formatPercent } from '../../../lib/money';
+import { link } from '../../../lib/paths';
+
+export const getStaticPaths = (() =>
+  centres.map((centre) => ({
+    params: { slug: centre.slug },
+    props: { centre },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  centre: Centre;
+}
+const { centre } = Astro.props;
+const { id } = centre;
+const own = summaries.filter((s) => s.centreId === id).sort((a, b) => b.year - a.year);
+const questionnaire = indicatorYears(id);
+const hasInvestments = investments.some((i) => i.centreId === id);
+const hasProjects = projects.some((p) => p.centreId === id);
+const facts = otherFacts.filter((f) => f.centreId === id);
+const top = topClientsOf(id, 15);
+const centreIssues = issues.filter((i) => i.centreId === id).sort((a, b) => a.year - b.year);
+const notes = own.filter((s) => s.note !== null).sort((a, b) => a.year - b.year);
+const contracts = own
+  .flatMap((s) => (s.contractsCount === null ? [] : [{ year: s.year, value: s.contractsCount }]))
+  .sort((a, b) => a.year - b.year);
+const points = contracts.map(({ year, value }) => ({
+  x: year,
+  y: value,
+  label: formatNumber(value),
+  title: `${year}.: ${formatNumber(value)}`,
+}));
+const studentPoints = questionnaire.flatMap((year) => {
+  const value = valueOf(id, year, '3.5')?.value;
+  return value
+    ? [{ x: year, y: value, label: formatNumber(value), title: `${year}.: ${formatNumber(value)}` }]
+    : [];
+});
+const sections = [
+  ['pregled', 'Pregled'],
+  ['studenti', 'Studenti i zarada'],
+  ...(questionnaire.length || facts.length ? [['financije', 'Prihodi i rashodi']] : []),
+  ...(hasInvestments ? [['ulaganja', 'Ulaganja']] : []),
+  ...(hasProjects ? [['projekti', 'Projekti iz 0,5 %']] : []),
+  ['narucitelji', 'Naručitelji'],
+  ['pokrivenost', 'Pokrivenost i dokumenti'],
+] as Array<[string, string]>;
+const money = (row: (typeof own)[number], key: 'fee12' | 'fee05') => {
+  const eur = row[`${key}Eur`];
+  const original = row[`${key}Original`];
+  return {
+    eur,
+    hrk: row.currency === 'HRK' && original !== null ? formatCents(original, 'HRK') : null,
+    delta: change(eur, summaryOf(id, row.year - 1)?.[`${key}Eur`]),
+  };
+};
+---
+
+<Base
+  title={centre.fullName}
+  description={`${centre.fullName}: posredovanja, naknade, ulaganja i naručitelji studentskih poslova, ${formatYears(own.map((s) => s.year))}`}
+>
+  <section>
+    <p><a href={link('/centri/')}>Svi studentski centri</a></p>
+    <h1>{centre.fullName}</h1>
+    <nav aria-label="Na ovoj stranici">
+      <ul class="toc">
+        {
+          sections.map(([anchor, label]) => (
+            <li>
+              <a href={`#${anchor}`}>{label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </section>
+
+  <section id="pregled">
+    <h2>Pregled po godinama</h2>
+    {
+      points.length > 1 && (
+        <LineChart
+          id="posredovanja"
+          title={`Broj posredovanja, ${centre.name}`}
+          description="Isti podaci su u tablici ispod grafikona."
+          points={points}
+          yLabel="posredovanja"
+          xLabel="godina"
+          formatY={formatNumber}
+        />
+      )
+    }
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Pregled po godinama">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Godina</th>
+            <th scope="col">Aktivni naručitelji</th>
+            <th scope="col">Posredovanja</th>
+            <th scope="col">Naknada 12 %</th>
+            <th scope="col">Naknada 0,5 %</th>
+            <th scope="col">Naknada 12 % po posredovanju</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            own.map((row) => {
+              const before = summaryOf(id, row.year - 1);
+              const counts = [
+                [row.clientsCount, before?.clientsCount],
+                [row.contractsCount, before?.contractsCount],
+              ] as const;
+              const perContract = feePerContract(row);
+              return (
+                <tr>
+                  <th scope="row">
+                    <a href={link(`/godine/${row.year}/`)}>{row.year}.</a>
+                  </th>
+                  {counts.map(([value, previous]) => {
+                    const delta = change(value, previous);
+                    return (
+                      <td>
+                        {value === null ? (
+                          <span class="missing">izvješće ne navodi</span>
+                        ) : (
+                          <Fig text={formatNumber(value)} source={row} plain />
+                        )}
+                        {delta !== null && <span class="sub">{formatPercent(delta, 1, true)}</span>}
+                      </td>
+                    );
+                  })}
+                  {[money(row, 'fee12'), money(row, 'fee05')].map(({ eur, hrk, delta }) => (
+                    <td>
+                      {eur === null ? (
+                        <span class="missing">izvješće ne navodi</span>
+                      ) : (
+                        <Fig text={formatCents(eur)} source={row} />
+                      )}
+                      {hrk && <span class="sub">{hrk}</span>}
+                      {delta !== null && <span class="sub">{formatPercent(delta, 1, true)}</span>}
+                    </td>
+                  ))}
+                  <td>
+                    {perContract === null ? (
+                      <span class="missing">nije izračunljivo</span>
+                    ) : (
+                      <>
+                        {formatCents(perContract)}
+                        <Flag quality={row.quality === 'direct' ? 'calculated' : row.quality} />
+                      </>
+                    )}
+                  </td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">
+      Postotak je promjena u odnosu na godinu prije. Iznosi do 2022. izvorno su u kunama.
+    </p>
+    <FlagLegend used={[...own.map((s) => s.quality), 'calculated']} />
+    {
+      notes.length > 0 && (
+        <details>
+          <summary>Napomene uz iznose naknade</summary>
+          <ul>
+            {notes.map((s) => (
+              <li>
+                {s.year}.: {s.note}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
+    {
+      centreIssues.length > 0 && (
+        <>
+          <h3>Vrijednosti koje odudaraju</h3>
+          <Issues issues={centreIssues} withYear />
+          <p class="hint">Prikazujemo ih kako su objavljene i ne ispravljamo ih.</p>
+        </>
+      )
+    }
+  </section>
+
+  <section id="studenti">
+    <h2>Studenti i zarada</h2>
+    {
+      questionnaire.length === 0 ? (
+        <p>
+          Izvješća ovog centra u našoj zbirci ne navode broj isplaćenih studenata, sate, satnicu ni
+          isplaćene iznose. Zato ovdje nema grafikona. U objavljenim izvješćima te podatke navodi
+          samo <a href={link('/centri/zagreb/#studenti')}>Zagreb</a>.
+        </p>
+      ) : (
+        <>
+          <LineChart
+            id="isplaceni"
+            title="Studenti kojima su isplaćeni ugovori"
+            description="Isti podaci su u tablici ispod grafikona."
+            points={studentPoints}
+            yLabel="studenti"
+            xLabel="godina"
+            formatY={formatNumber}
+          />
+          <IndicatorTable
+            centreId={id}
+            label="Isplaćeni studenti, sati i zarada"
+            years={questionnaire}
+            codes={[
+              '3.1',
+              '3.2',
+              '3.5',
+              '3.6_red',
+              '3.6_izv',
+              '3.6_dr',
+              'spol_stud_Z',
+              'spol_stud_M',
+              '3.8',
+              '3.7',
+              'spol_satnica_Z',
+              'spol_satnica_M',
+              '4.2',
+              'spol_iznos_Z',
+              'spol_iznos_M',
+            ]}
+          >
+            <tr>
+              <th scope="row" class="text">
+                Neto po isplaćenom studentu u godini <span class="flag">izračunato</span>
+              </th>
+              {questionnaire.map((year) => {
+                const value = netPerStudent(id, year);
+                return <td>{value === null ? '–' : formatCents(value)}</td>;
+              })}
+            </tr>
+          </IndicatorTable>
+          <IndicatorTable
+            centreId={id}
+            label="Članovi (registrirani, nisu isto što i isplaćeni studenti)"
+            years={questionnaire}
+            codes={['clanovi_1.1', 'clanovi_31.12', 'cl_red_end', 'cl_izv_end', 'cl_dr_end']}
+          />
+          <FlagLegend used={['ocr', 'calculated']} />
+        </>
+      )
+    }
+  </section>
+
+  {
+    (questionnaire.length > 0 || facts.length > 0) && (
+      <section id="financije">
+        <h2>Prihodi i rashodi</h2>
+        {questionnaire.length > 0 && (
+          <>
+            <IndicatorTable
+              centreId={id}
+              label="Uplate, isplate i trošenje naknade"
+              years={questionnaire}
+              codes={[
+                '4.1',
+                '4.2',
+                '4.3',
+                '4.4',
+                '4.5',
+                '4.6',
+                '4.7_ukupno',
+                '4.7_place_posr',
+                '4.7_place_zaj',
+                '4.7_mat_posr',
+                '4.7_mat_prehrana',
+                '4.7_mat_smjestaj',
+                '4.7_ostalo',
+                '4.8',
+                '4.10',
+              ]}
+            />
+            <p class="hint">
+              „Sporno” označava iznos koji se ne slaže sa svojim dijelovima ili ima napomenu; popis
+              je u odjeljku <a href="#pregled">Pregled</a>.
+            </p>
+          </>
+        )}
+        {facts.length > 0 && (
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Ostali podaci">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Podatak iz izvješća po čl. 14.</th>
+                  <th scope="col">Godina</th>
+                  <th scope="col">Iznos</th>
+                </tr>
+              </thead>
+              <tbody>
+                {facts.map((fact) => (
+                  <tr>
+                    <td class="text">{fact.label}</td>
+                    <td>{fact.year}.</td>
+                    <td>
+                      <Fig
+                        text={
+                          fact.amountEur === null ? 'navod bez iznosa' : formatCents(fact.amountEur)
+                        }
+                        source={fact}
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    )
+  }
+
+  {
+    hasInvestments && (
+      <section id="ulaganja">
+        <h2>Ulaganja u studentski standard</h2>
+        <Investments centreId={id} />
+      </section>
+    )
+  }
+
+  {
+    hasProjects && (
+      <section id="projekti">
+        <h2>Projekti iz naknade od 0,5 %</h2>
+        <Projects centreId={id} />
+      </section>
+    )
+  }
+
+  <section id="narucitelji">
+    <h2>Najčešći naručitelji na popisima</h2>
+    {
+      top.length === 0 ? (
+        <p>Ovaj centar ne objavljuje popis naručitelja, nego samo njihov broj.</p>
+      ) : (
+        <>
+          <p>
+            Poredani po broju godina na popisima, zatim po najboljem mjestu na popisu po važnosti.
+            To nije poredak po broju poslova.
+          </p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Najčešći naručitelji">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Naručitelj</th>
+                  <th scope="col">Godine</th>
+                  <th scope="col">Najbolje mjesto</th>
+                </tr>
+              </thead>
+              <tbody>
+                {top.map(({ client, years: clientYears, bestRank }) => (
+                  <tr>
+                    <td class="text">
+                      <a href={clientPath(client.slug)}>{client.name}</a>
+                    </td>
+                    <td>{formatYears(clientYears)}</td>
+                    <td>{bestRank === null ? '–' : `${bestRank}.`}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <a href={link(`/narucitelji/?centar=${id}`)}>Svi naručitelji ovog centra</a>
+          </p>
+          <p class="hint">
+            Popisi po godinama:{' '}
+            {own
+              .flatMap((s) => listOf(id, s.year) ?? [])
+              .reverse()
+              .map((l) => (
+                <>
+                  <a href={link(`/podaci/#${l.document.anchor}`)}>{l.year}.</a> (
+                  {formatNumber(l.clients)}){' '}
+                </>
+              ))}
+          </p>
+        </>
+      )
+    }
+  </section>
+
+  <section id="pokrivenost">
+    <h2>Pokrivenost i dokumenti</h2>
+    <Coverage centreId={id} />
+  </section>
+</Base>

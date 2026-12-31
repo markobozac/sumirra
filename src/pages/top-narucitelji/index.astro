@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import { centreName, topClients } from '../../lib/data';
+import { clientPath } from '../../lib/client-index';
+import { counted, formatYears } from '../../lib/format';
+import { link } from '../../lib/paths';
+
+const top = topClients(100);
+---
+
+<Base
+  title="Najrasprostranjeniji naručitelji"
+  description="Sto naručitelja studentskih poslova koji se pojavljuju u najviše studentskih centara i godina."
+>
+  <section>
+    <h1>Najrasprostranjeniji naručitelji</h1>
+    <p class="lede">
+      Sto naručitelja koji se pojavljuju u najviše studentskih centara i u najviše godina.
+    </p>
+    <p>
+      Ovo nije poredak po broju poslova ili isplaćenim iznosima, jer ih popisi ne sadrže. Redoslijed
+      ovisi o broju centara, zatim broju godina, broju popisa i najboljem mjestu na popisu poredanom
+      po važnosti. Abecedni popisi ne utječu na mjesto. Zagreb ne objavljuje popis, pa ovdje nije
+      uračunat.
+    </p>
+    <SourceNote
+      sources={[{ href: link('/podaci/#dokumenti'), label: 'popisi studentskih centara' }]}
+      note="poredak je izračunala Sumirra"
+    />
+  </section>
+  <ol>
+    {
+      top.map((client) => (
+        <li>
+          <a href={clientPath(client.slug)}>{client.name}</a>
+          <span class="sub">
+            {counted(client.centres.length, ['centar', 'centra', 'centara'])},{' '}
+            {counted(client.years.length, ['godina', 'godine', 'godina'])},{' '}
+            {counted(client.lists.length, ['popis', 'popisa', 'popisa'])}
+          </span>
+          <details>
+            <summary>Zašto je na ovom mjestu</summary>
+            <ul>
+              {client.centres.map((centreId) => (
+                <li>
+                  {centreName(centreId)}:{' '}
+                  {formatYears(
+                    client.rows.filter((r) => r.centreId === centreId).map((r) => r.year),
+                  )}
+                </li>
+              ))}
+              <li>
+                {client.bestRank === null
+                  ? 'Nije ni na jednom popisu poredanom po važnosti.'
+                  : `Najbolje mjesto na popisu po važnosti: ${client.bestRank}.`}
+              </li>
+            </ul>
+          </details>
+        </li>
+      ))
+    }
+  </ol>
+</Base>
+
+<style>
+  ol {
+    margin: 0;
+    padding-left: 2.75rem;
+  }
+  ol > li {
+    padding-block: var(--s2);
+    border-top: 1px solid var(--line);
+  }
+  ol > li > a {
+    font-weight: 600;
+  }
+  details ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+  summary {
+    font-size: var(--text-s);
+  }
+</style>

@@ -1,7 +1,8 @@
 ---
-import Base from '../layouts/Base.astro';
-import params from '../data/calc-params.json';
-import { wageSource } from '../lib/wages';
+import Base from '../../layouts/Base.astro';
+import params from '../../data/calc-params.json';
+import { link } from '../../lib/paths';
+import { wageSource } from '../../lib/wages';
 ---
 
 <Base
@@ -32,11 +33,15 @@ import { wageSource } from '../lib/wages';
     <ul>
       <li><a href={wageSource}>Minimalna studentska satnica</a>, markobozac.com</li>
       <li><a href={params.source}>Studentski ugovor: porezi i obračun</a>, markobozac.com</li>
-      <li>Godišnja izvješća studentskih centara, koja ćemo objaviti uz podatke po centrima</li>
+      <li>
+        Godišnja izvješća studentskih centara, <a href={link('/podaci/#dokumenti')}
+          >popis dokumenata</a
+        >
+      </li>
       <li>Zakon o obavljanju studentskih poslova (NN 96/2018)</li>
     </ul>
   </section>
-  <section>
+  <section id="kontakt">
     <h2>Kontakt</h2>
     <p>
       Za pitanja, ispravke i prijedloge javi se putem stranice

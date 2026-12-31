@@ -8,18 +8,22 @@ const { sources, note } = Astro.props;
 ---
 
 <p class="source">
-  Izvor: {
+  Izvor:
+  {
     sources.map(({ href, label }, i) => (
-      <Fragment>
-        {i > 0 && ', '}
+      <>
         <a href={href}>{label}</a>
-      </Fragment>
+        {i < sources.length - 1 && <span class="comma">,</span>}
+      </>
     ))
   }
   {note && <span>({note})</span>}
 </p>
 
 <style>
+  .comma {
+    margin-left: -0.25em;
+  }
   .source {
     color: var(--ink-soft);
     font-size: var(--text-s);

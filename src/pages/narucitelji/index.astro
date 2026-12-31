@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import ClientSearch from '../../components/ClientSearch';
+import SourceNote from '../../components/SourceNote.astro';
+import { clients, listYears, lists, centreName } from '../../lib/data';
+import { indexUrl, letters } from '../../lib/client-index';
+import { formatNumber, formatYears } from '../../lib/format';
+import { link } from '../../lib/paths';
+
+const centreNames = [...new Set(lists.map((l) => centreName(l.centreId)))];
+---
+
+<Base
+  title="Naručitelji studentskih poslova"
+  description={`Pretraži ${formatNumber(clients.length)} naručitelja studentskih poslova iz popisa studentskih centara, ${formatYears(listYears)}`}
+>
+  <section>
+    <h1>Naručitelji studentskih poslova</h1>
+    <p class="lede">
+      {formatNumber(clients.length)} naručitelja iz {lists.length} popisa koje su objavili studentski
+      centri, {formatYears(listYears)}
+    </p>
+    <p>
+      Popisi postoje za {centreNames.join(', ')}. Zagreb ne objavljuje popis naručitelja. Popisi ne
+      navode koliko je poslova ili ugovora naručitelj imao.
+    </p>
+  </section>
+
+  <ClientSearch client:load indexUrl={indexUrl} base={link('/narucitelji/')} />
+  <noscript>
+    <p>Pretraga treba JavaScript. Bez njega možeš koristiti abecedni popis u nastavku.</p>
+  </noscript>
+
+  <section>
+    <h2>Abecedni popis</h2>
+    <ul class="toc">
+      {
+        letters.map((l) => (
+          <li>
+            <a href={link(l.path)} aria-label={`Naručitelji na ${l.label}`}>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p><a href={link('/top-narucitelji/')}>Najrasprostranjeniji naručitelji</a></p>
+    <SourceNote
+      sources={[{ href: link('/podaci/#dokumenti'), label: 'popisi studentskih centara' }]}
+      note="isti nazivi spojeni su automatski, slični nisu"
+    />
+  </section>
+</Base>

@@ -1,13 +1,14 @@
 ---
-import { link } from '../lib/paths';
-import Base from '../layouts/Base.astro';
-import LineChart from '../components/LineChart.astro';
-import SourceNote from '../components/SourceNote.astro';
-import { formatCents, formatPercent } from '../lib/money';
-import { wageFor, wageRows, wageSource } from '../lib/wages';
+import { link } from '../../lib/paths';
+import Base from '../../layouts/Base.astro';
+import LineChart from '../../components/LineChart.astro';
+import SourceNote from '../../components/SourceNote.astro';
+import { formatCents, formatPercent } from '../../lib/money';
+import { wageFor, wageRows, wageSources } from '../../lib/wages';
 
 const current = wageFor(new Date().getFullYear());
 const first = wageFor(2018);
+const last = wageFor(Infinity);
 const sinceFirst = current.hourlyEur / first.hourlyEur - 1;
 const checking = 'vrijednost u provjeri';
 const signed = (ratio: number) => formatPercent(ratio, 1, true);
@@ -37,25 +38,28 @@ const points = wageRows.map((row) => ({
       {current.change !== null && `${signed(current.change)} u odnosu na ${current.year - 1}., `}
       {signed(sinceFirst)} u odnosu na {first.year}.
     </p>
-    <SourceNote
-      sources={[{ href: wageSource, label: 'Minimalna studentska satnica, markobozac.com' }]}
-    />
+    {
+      last.year > current.year && (
+        <p>
+          Od 1. siječnja {last.year}. iznosi <strong>{formatCents(last.hourlyEur)}</strong>.
+        </p>
+      )
+    }
+    <SourceNote sources={wageSources} />
   </section>
 
   <section>
-    <h2>Satnica u eurima, {first.year}.–{current.year}.</h2>
+    <h2>Satnica u eurima, {first.year}.–{last.year}.</h2>
     <LineChart
-      title={`Minimalna studentska satnica u eurima, ${first.year}.–${current.year}.`}
-      description={`Satnica je porasla s ${formatCents(first.hourlyEur)} na ${formatCents(current.hourlyEur)}. Svi podaci su u tablici ispod grafikona.`}
+      title={`Minimalna studentska satnica u eurima, ${first.year}.–${last.year}.`}
+      description={`Satnica je porasla s ${formatCents(first.hourlyEur)} na ${formatCents(last.hourlyEur)}. Svi podaci su u tablici ispod grafikona.`}
       points={points}
       yLabel="€ po satu"
       xLabel="godina"
       formatY={(value) => String(value)}
     />
     <p class="chart-note">Prazan kružić označava vrijednost u provjeri (2021.).</p>
-    <SourceNote
-      sources={[{ href: wageSource, label: 'Minimalna studentska satnica, markobozac.com' }]}
-    />
+    <SourceNote sources={wageSources} />
   </section>
 
   <section>
@@ -100,7 +104,7 @@ const points = wageRows.map((row) => ({
       2022. privremene.
     </p>
     <SourceNote
-      sources={[{ href: wageSource, label: 'Minimalna studentska satnica, markobozac.com' }]}
+      sources={wageSources}
       note="postotke promjene izračunala je Sumirra iz satnice u eurima"
     />
   </section>
@@ -121,9 +125,7 @@ const points = wageRows.map((row) => ({
       Nacrt zakona dopuštao je studentskim centrima da na svojem području odrede viši minimum. Ta je
       odredba u konačnom zakonu ispuštena, pa ista najniža satnica vrijedi u cijeloj Hrvatskoj.
     </p>
-    <SourceNote
-      sources={[{ href: wageSource, label: 'Minimalna studentska satnica, markobozac.com' }]}
-    />
+    <SourceNote sources={wageSources} />
     <p><a href={calculatorLink}>Izračunaj trošak ugovora s minimalnom satnicom</a></p>
   </section>
 </Base>

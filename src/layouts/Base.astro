@@ -5,14 +5,24 @@ import { link } from '../lib/paths';
 interface Props {
   title: string;
   description: string;
+  /** Path of the page from the site folder, when it differs from the one Astro reports. */
+  path?: string;
 }
-const { title, description } = Astro.props;
+const { title, description, path } = Astro.props;
 const nav = [
+  [link('/narucitelji/'), 'Naručitelji'],
+  [link('/centri/'), 'Centri'],
+  [link('/godine/'), 'Godine'],
   [link('/kalkulator/'), 'Kalkulator'],
   [link('/minimalna-satnica/'), 'Minimalna satnica'],
+  [link('/problematika/'), 'Problematika'],
   [link('/o-projektu/'), 'O projektu'],
 ] as const;
-const here = Astro.url.pathname.replace(/\/?$/, '/');
+const here = path ? link(path) : Astro.url.pathname.replace(/\/?$/, '/');
+const canonical = new URL(here, Astro.site);
+// "true" marks the section of a page below it.
+const current = (href: string) =>
+  here === href ? 'page' : here.startsWith(href) ? 'true' : undefined;
 const fullTitle = here === link('/') ? title : `${title} | Sumirra`;
 ---
 
@@ -23,6 +33,8 @@ const fullTitle = here === link('/') ? title : `${title} | Sumirra`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="hr_HR" />
@@ -37,7 +49,7 @@ const fullTitle = here === link('/') ? title : `${title} | Sumirra`;
         <nav aria-label="Glavna navigacija">
           {
             nav.map(([href, label]) => (
-              <a href={href} aria-current={here === href ? 'page' : undefined}>
+              <a href={href} aria-current={current(href)}>
                 {label}
               </a>
             ))
@@ -52,7 +64,7 @@ const fullTitle = here === link('/') ? title : `${title} | Sumirra`;
       <div class="wrap">
         <p>
           Sumirra objavljuje podatke o studentskom radu u Hrvatskoj. Stranica ne koristi kolačiće ni
-          praćenje.
+          praćenje. <a href={link('/podaci/')}>Podaci i izvori</a>
         </p>
       </div>
     </footer>

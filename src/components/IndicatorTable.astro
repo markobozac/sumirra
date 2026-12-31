@@ -1,0 +1,83 @@
+---
+/** Questionnaire indicators of one centre by year. Every figure links to its page. */
+import { amountOf, change, issuesOf, valueOf } from '../lib/data';
+import { indicators } from '../lib/data';
+import { formatNumber } from '../lib/format';
+import { formatCents, formatPercent } from '../lib/money';
+import Fig from './Fig.astro';
+
+interface Props {
+  centreId: string;
+  years: number[];
+  codes: string[];
+  label: string;
+  /** Croatian row names that replace the official ones. */
+  names?: Record<string, string>;
+  withChange?: boolean;
+}
+const { centreId, years, codes, label, names = {}, withChange } = Astro.props;
+const rows = codes.flatMap((code) => {
+  const indicator = indicators.find((i) => i.code === code);
+  if (!indicator) throw new Error(`Unknown indicator ${code}`);
+  const cells = years.map((year) => {
+    const value = valueOf(centreId, year, code);
+    const before = valueOf(centreId, year - 1, code);
+    return {
+      value,
+      suspicious: issuesOf(centreId, year, code).length > 0,
+      delta: value && before ? change(amountOf(value), amountOf(before)) : null,
+    };
+  });
+  return cells.some((c) => c.value) ? [{ code, name: names[code] ?? indicator.nameHr, cells }] : [];
+});
+---
+
+<div class="table-scroll" tabindex="0" role="region" aria-label={label}>
+  <table>
+    <caption>{label}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Pokazatelj</th>
+        {years.map((year) => <th scope="col">{year}.</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <th scope="row" class="text">
+              {row.name}
+            </th>
+            {row.cells.map(({ value, suspicious, delta }) => (
+              <td>
+                {value ? (
+                  <>
+                    <Fig
+                      text={
+                        value.amountEur === null
+                          ? formatNumber(value.value ?? 0)
+                          : formatCents(value.amountEur)
+                      }
+                      source={value}
+                    />
+                    {suspicious && (
+                      <span class="flag" title="Vrijednost je sporna, vidi napomene.">
+                        sporno
+                      </span>
+                    )}
+                    {withChange && delta !== null && (
+                      <span class="sub">{formatPercent(delta, 1, true)}</span>
+                    )}
+                  </>
+                ) : (
+                  <span class="missing">nema podatka</span>
+                )}
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+      <slot />
+    </tbody>
+  </table>
+</div>
