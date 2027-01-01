@@ -1,21 +1,21 @@
 :root {
-  --ink: #14202e;
-  --ink-soft: #4b5968;
+  --ink: #14241b;
+  --ink-soft: #48594f;
   --surface: #ffffff;
-  --surface-sunken: #eef3f8;
-  --line: #cbd6e1;
-  --line-control: #6d7d8d;
-  --accent: #1757ac;
-  --accent-strong: #0e3d7e;
-  --accent-wash: #dfebfa;
+  --surface-sunken: #eef6f1;
+  --line: #c9dacf;
+  --line-control: #667a6e;
+  --accent: #17693f;
+  --accent-strong: #0d4a2b;
+  --accent-wash: #dff2e6;
   --warn-ink: #6b3d00;
   --warn-wash: #fff2d6;
   --warn-line: #b86e00;
   --error: #b3261e;
 
-  --chart-1: #257de0;
-  --chart-2: #f47230;
-  --chart-3: #00b894;
+  --chart-1: #17693f;
+  --chart-2: #c48600;
+  --chart-3: #8a63d2;
 
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
   --text-s: 0.875rem;

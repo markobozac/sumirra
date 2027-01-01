@@ -87,9 +87,11 @@ jobs:
             exit 1
           fi
           # The manifest on the server says what is published. Without one, everything is sent.
-          : > old.manifest
+          # lftp does not overwrite local files, so the empty one is made only when nothing is fetched.
           if grep -qxE '(\./)?published-files\.txt' remote.txt; then
             remote 'get published-files.txt -o old.manifest'
+          else
+            : > old.manifest
           fi
           node --experimental-strip-types scripts/deploy/stage.ts dist old.manifest stage
           for manifest in stage/[0-9]*.manifest; do
